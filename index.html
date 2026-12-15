@@ -793,6 +793,9 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
       </button>
     </div>
+    <div style="text-align:center;margin-top:28px;">
+      <a href="#" id="relockLink" class="mono" style="font-size:11px;color:var(--text-faint);text-decoration:underline;">Lock projects again</a>
+    </div>
   </div>
 </div><!-- /view-work -->
 
@@ -1344,6 +1347,14 @@
     }
     function setUnlocked(){
       try { localStorage.setItem(UNLOCK_KEY, '1'); } catch(e){}
+    }
+    var relockLink = document.getElementById('relockLink');
+    if (relockLink) {
+      relockLink.addEventListener('click', function(e){
+        e.preventDefault();
+        try { localStorage.removeItem(UNLOCK_KEY); } catch(err){}
+        render();
+      });
     }
     function toHex(buf){
       return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
