@@ -263,46 +263,8 @@
   @media (max-width:900px){ .about-photo-big{ width:230px; height:290px; margin-top:0; } }
   @media (max-width:640px){ .about-photo-big{ width:170px; height:215px; margin-top:0; } }
 
-  /* ============ ROUND TOGGLE ============ */
-  .toggle-block{
-    display:flex; flex-direction:column; align-items:flex-start; gap:20px; flex:0 0 auto;
-  }
-  .toggle-info{
-    flex:none; width:300px; max-width:calc(100vw - 56px); max-height:0; opacity:0; overflow:hidden;
-    transition:max-height 0.5s cubic-bezier(.4,0,.2,1), opacity 0.4s ease;
-  }
-  .toggle-block.is-on .toggle-info{ max-height:420px; opacity:1; }
-  .toggle-info-pad{ padding:4px 0; min-width:0; }
-  .toggle-info h3{ font-family:var(--font-display); font-weight:460; font-style:italic; font-size:24px; margin:0; white-space:nowrap; }
-  .toggle-info p{ margin:12px 0 0; color:var(--text-muted); font-size:15px; max-width:40ch; }
-  .toggle-info .contact-list{ margin-top:20px; gap:10px; }
-  .toggle-info .contact-list a{ font-size:15px; }
-
-  .toggle-control{ display:flex; flex-direction:column; align-items:flex-start; gap:12px; flex-shrink:0; }
-  .toggle-hint{
-    font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase;
-    color:var(--text-faint); display:flex; align-items:center; gap:6px;
-  }
-  .toggle-hint svg{ width:18px; height:18px; color:var(--accent); animation:hintNudge 1.6s ease-in-out infinite; }
-  @keyframes hintNudge{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(3px,4px); } }
-
-  .big-toggle{
-    appearance:none; cursor:pointer; width:92px; height:92px; border-radius:50%;
-    border:2px solid var(--accent); background:transparent; position:relative; padding:0;
-    transition:background 0.4s ease;
-  }
-  .big-toggle .toggle-knob{
-    position:absolute; top:12px; left:50%; transform:translateX(-50%);
-    width:16px; height:16px; border-radius:50%; background:var(--accent);
-    transition:top 0.4s cubic-bezier(.4,0,.2,1), background 0.3s ease;
-  }
-  .big-toggle[aria-checked="true"]{ background:var(--accent-deep); border-color:var(--accent-deep); }
-  .big-toggle[aria-checked="true"] .toggle-knob{ top:64px; background:#FFFFFF; }
-  .toggle-state{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em; color:var(--text-faint); }
-
   @media (max-width:640px){
     .about-row{ gap:32px; }
-    .toggle-info{ width:100%; max-width:none; }
   }
 
   footer{ padding:48px 0 72px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
@@ -882,41 +844,6 @@
         <p>What I'm good at: taking something complicated and making it feel like it was never complicated at all.</p>
       </div>
 
-      <div class="toggle-block" id="toggleBlock">
-        <div class="toggle-control">
-          <span class="toggle-hint" id="toggleHint">
-            <span class="hint-text">Click to say hi</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 9v8h-8"/></svg>
-          </span>
-          <button type="button" class="big-toggle" id="bigToggle" role="switch" aria-checked="false" aria-label="Reveal Priya's details">
-            <span class="toggle-knob"></span>
-          </button>
-          <span class="toggle-state" id="toggleState">OFF</span>
-        </div>
-        <div class="toggle-info" id="toggleInfo">
-          <div class="toggle-info-pad">
-            <div class="contact-list">
-              <div class="contact-row">
-                <a href="mailto:priyasankar2296@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>priyasankar2296@gmail.com</a>
-                <button type="button" class="copy-btn" data-copy="priyasankar2296@gmail.com" aria-label="Copy email address">
-                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                  <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg>
-                </button>
-              </div>
-              <div class="contact-row">
-                <a href="https://www.linkedin.com/in/priyanga-sankar2296/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3.2c0-1 .8-1.8 2-1.8s2 .8 2 1.8V16"/></svg>LinkedIn</a>
-                <button type="button" class="copy-btn" data-copy="https://www.linkedin.com/in/priyanga-sankar2296/" aria-label="Copy LinkedIn link">
-                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                  <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg>
-                </button>
-              </div>
-              <a href="tel:+6594450172"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2z"/></svg>+65 9445 0172</a>
-              <a href="assets/Priya-Resume-2026.pdf" id="resumeLink" class="resume-btn" download="Priya-Resume-2026.pdf" onclick="return downloadResume(event);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9 14l3 3 3-3"/></svg><span id="resumeLinkText">Download résumé ↓</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="about-photo-big" style="display:none;"><img src="assets/priya-portrait.jpg" width="941" height="1672" alt="Priya" loading="lazy" decoding="async"></div>
     </div>
   </div>
@@ -1478,22 +1405,6 @@
 
     window.addEventListener('hashchange', render);
     render();
-  })();
-
-  (function(){
-    var toggleBtn = document.getElementById('bigToggle');
-    if (!toggleBtn) return;
-    var block = document.getElementById('toggleBlock');
-    var hintText = document.querySelector('#toggleHint .hint-text');
-    var stateLabel = document.getElementById('toggleState');
-    toggleBtn.addEventListener('click', function(){
-      var isOn = toggleBtn.getAttribute('aria-checked') === 'true';
-      var next = !isOn;
-      toggleBtn.setAttribute('aria-checked', next ? 'true' : 'false');
-      block.classList.toggle('is-on', next);
-      stateLabel.textContent = next ? 'ON' : 'OFF';
-      hintText.textContent = next ? 'Click to hide' : 'Click to say hi';
-    });
   })();
 
   (function(){
