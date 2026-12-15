@@ -958,7 +958,7 @@
         <div class="scrolly-text">
           <span class="mono">Understanding &amp; mapping</span>
           <h3>Starting with how it's actually used.</h3>
-          <p>I checked the existing UI and ran usability sessions with the in-house traders, watching how they used it every day and getting their feedback directly. Then I mapped out the current information architecture with product owners to see what could be made simpler, improved, or removed.</p>
+          <p>I started by gathering feedback and running usability sessions with the in-house traders to understand their workflows and pain points. Alongside that, I ran a UX audit of the application, testing its features and flagging usability issues. There was no existing design foundation, so I worked closely with product owners to understand how the application actually worked and map out its information architecture.</p>
         </div>
         <div class="scrolly-frame"><img src="assets/maxxweb-old-real.jpg" width="1800" height="929" alt="MaxxWeb before redesign, legacy trading UI" loading="lazy" decoding="async"></div>
       </div>
@@ -967,7 +967,7 @@
         <div class="scrolly-text">
           <span class="mono">Finding the problem</span>
           <h3>Where the friction really was.</h3>
-          <p>Those sessions and the audit showed the real pain points: the UI often got in the way instead of helping. Visual hierarchy was a problem too: it wasn't clear what to look at first on the screen. I got the team together to brainstorm fixes, from layout issues down to small details, and worked on fixing the hierarchy so the important things stood out first.</p>
+          <p>The research and audit surfaced a handful of recurring issues: poor visual hierarchy, confusing placement of UI elements, inconsistent component styles, and improper use of colour within the dark theme. These findings set the priorities for the redesign.</p>
         </div>
       </div>
 
@@ -975,7 +975,7 @@
         <div class="scrolly-text">
           <span class="mono">Structuring &amp; design</span>
           <h3>Building the system.</h3>
-          <p>For every feature, I put together a data dictionary (the fields, their types and the rules behind them), then sketched rough layouts before building out the component library in Figma, with colour variables for light, dark and every white-labelled brand, and prototyping each flow end to end.</p>
+          <p>I approached the redesign in phases, starting with the main screen before moving on to individual features. For each one, I put together a data dictionary documenting the UI fields, their purpose and behaviour, working with product owners to get the terminology and logic right before deciding on layout and placement. With no existing design system to build on, I started from scratch: defining styles, tokens, and reusable components like buttons and input fields, then moved into wireframes that addressed the issues from the audit, and finally into high-fidelity designs focused on visual hierarchy, consistency, and responsive layouts.</p>
         </div>
       </div>
 
@@ -983,7 +983,7 @@
         <div class="scrolly-text">
           <span class="mono">Review &amp; iterate</span>
           <h3>Shaped with the team.</h3>
-          <p>I reviewed every screen with the product owner and wider team, feature by feature, with prototypes and user flows in Figma for each one, and iterated on their feedback before anything was finalised.</p>
+          <p>I built interactive prototypes around real user journeys to show how the redesigned screens would work, reviewed them with the product team and stakeholders, and refined the designs on their feedback. The redesign was scoped to UI and UX only, without changing the application's existing functionality. I also set up theming through Figma variables and colour mapping, so the interface could support multiple themes while staying consistent across components.</p>
         </div>
       </div>
 
@@ -991,7 +991,7 @@
         <div class="scrolly-text">
           <span class="mono">Dev handoff &amp; UI testing</span>
           <h3>Through to a tested build.</h3>
-          <p>For every feature, I wrote the JIRA tickets and user stories myself, attached the design files and the data dictionary, then walked developers through each component: how it should look, behave, and respond when used. I stayed in contact as it was built, testing every change that landed in UAT, catching things like the price pods not sizing consistently, and worked with the team to prioritise fixes. We rolled features out gradually rather than all at once, so the product was live well before every corner was redesigned.</p>
+          <p>For every feature, I wrote design stories covering the data dictionary, Figma designs, wireframes, user flows, prototype recordings, and annotations on expected UI behaviour, so the scrum master and developers had a clear reference during implementation. I also walked developers through the designs and interactions before development started. Once features were built, I ran UI testing in UAT and demo environments, checking elements, interactions, layouts, and responsive behaviour against the approved designs, logging issues and following up until the build matched what was designed.</p>
         </div>
       </div>
     </div>
