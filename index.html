@@ -263,6 +263,14 @@
   @media (max-width:900px){ .about-photo-big{ width:230px; height:290px; margin-top:0; } }
   @media (max-width:640px){ .about-photo-big{ width:170px; height:215px; margin-top:0; } }
 
+  .about-illustration{
+    width:280px; flex-shrink:0; border-radius:20px; overflow:hidden;
+    box-shadow:0 8px 28px rgba(0,0,0,0.22);
+  }
+  .about-illustration img{ width:100%; height:auto; display:block; }
+  @media (max-width:900px){ .about-illustration{ width:220px; } }
+  @media (max-width:640px){ .about-illustration{ width:180px; margin:0 auto; } }
+
   @media (max-width:640px){
     .about-row{ gap:32px; }
   }
@@ -844,6 +852,7 @@
         <p>What I'm good at: taking something complicated and making it feel like it was never complicated at all.</p>
       </div>
 
+      <div class="about-illustration"><img src="assets/about-illustration.jpg" width="640" height="960" alt="" loading="lazy" decoding="async"></div>
       <div class="about-photo-big" style="display:none;"><img src="assets/priya-portrait.jpg" width="941" height="1672" alt="Priya" loading="lazy" decoding="async"></div>
     </div>
   </div>
