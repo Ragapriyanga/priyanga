@@ -267,6 +267,11 @@
   .about-illustration img{ width:100%; height:auto; display:block; }
   @media (max-width:640px){ .about-illustration{ width:200px; } }
 
+  .process-mascot{ position:fixed; right:24px; bottom:0; width:130px; pointer-events:none; z-index:5; opacity:0.92; }
+  .process-mascot img{ width:100%; height:auto; display:block; }
+  @media (max-width:900px){ .process-mascot{ width:100px; right:16px; } }
+  @media (max-width:640px){ .process-mascot{ display:none; } }
+
   @media (max-width:640px){
     .about-row{ gap:32px; }
   }
@@ -835,6 +840,7 @@
       </div>
     </div>
   </div>
+  <div class="process-mascot"><img src="assets/about-illustration-peek.png" width="520" height="311" alt="" loading="lazy" decoding="async"></div>
 </div><!-- /view-process -->
 
 <div id="view-about" class="case-view" hidden>
