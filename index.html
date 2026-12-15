@@ -244,15 +244,16 @@
   .copy-btn.is-copied{ color:#1E9E6B; }
   .copy-btn.is-copied .icon-copy{ display:none; }
   .copy-btn.is-copied .icon-check{ display:block; }
-  .contact-list a.resume-btn, .toggle-info .contact-list a.resume-btn{
-    margin-top:6px; text-decoration:none; background:var(--accent-deep); color:#FFFFFF; font-family:var(--font-mono);
+  a.resume-btn{
+    margin-top:6px; text-decoration:none; display:inline-flex; align-items:center; width:fit-content;
+    background:var(--accent-deep); color:#FFFFFF; font-family:var(--font-mono);
     font-size:12px; letter-spacing:0.04em; text-transform:uppercase; padding:10px 18px; border-radius:999px;
     gap:8px; transition:background 0.2s ease, transform 0.2s ease;
   }
-  .contact-list a.resume-btn:hover, .toggle-info .contact-list a.resume-btn:hover{
+  a.resume-btn:hover{
     color:#FFFFFF; background:var(--accent); transform:translateY(-1px);
   }
-  .contact-list a.resume-btn svg{ color:#FFFFFF; }
+  a.resume-btn svg{ width:15px; height:15px; color:#FFFFFF; }
 
   /* ============ ABOUT PHOTO ============ */
   .about-row{ display:flex; gap:56px; align-items:flex-start; flex-wrap:wrap; justify-content:space-between; }
@@ -351,6 +352,15 @@
   #view-maxxweb .case-hero-img img{ width:100%; height:auto; max-width:none; }
   #view-bidfx .case-hero-img{ display:block; }
   #view-bidfx .case-hero-img img{ width:100%; height:auto; max-width:none; }
+  #view-contact .case-hero-img{ display:block; }
+  #view-contact .case-hero-img img{ width:100%; height:auto; max-width:520px; }
+  #view-contact .contact-cols{ flex-wrap:nowrap; }
+  #view-contact .resume-col{ flex:1 1 380px; }
+  #view-contact .case-top{ flex:0 1 320px; }
+  @media (max-width:760px){
+    #view-contact .contact-cols{ flex-wrap:wrap; }
+    #view-contact .case-hero-img img{ max-width:100%; }
+  }
   /* the one remaining scrolly-frame (legacy UI screenshot) should fill its box
      edge to edge too, same width as the intro image, with no sunken fill
      showing around it */
@@ -909,24 +919,26 @@
 
 <div id="view-contact" class="case-view" hidden>
   <div class="wrap">
-    <div class="case-top rv">
-      <span class="mono">Contact</span>
-      <h1>Let's talk.</h1>
-    </div>
-    <div class="contact-cols" style="display:flex;gap:56px;align-items:flex-start;flex-wrap:wrap;margin-top:32px;">
-      <div class="contact-list rv" style="margin:0;">
-        <div class="contact-row">
-          <a href="mailto:priyasankar2296@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>priyasankar2296@gmail.com</a>
-          <button type="button" class="copy-btn" data-copy="priyasankar2296@gmail.com" aria-label="Copy email address">
-            <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-            <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg>
-          </button>
+    <div class="contact-cols" style="display:flex;gap:56px;align-items:flex-start;">
+      <div class="case-top rv" style="margin:0;min-width:0;">
+        <span class="mono">Contact</span>
+        <h1>Let's talk.</h1>
+        <div class="contact-list" style="margin-top:36px;">
+          <div class="contact-row">
+            <a href="mailto:priyasankar2296@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>priyasankar2296@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="priyasankar2296@gmail.com" aria-label="Copy email address">
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg>
+            </button>
+          </div>
+          <a href="https://www.linkedin.com/in/priyanga-sankar2296/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3.2c0-1 .8-1.8 2-1.8s2 .8 2 1.8V16"/></svg>LinkedIn</a>
         </div>
-        <a href="https://www.linkedin.com/in/priyanga-sankar2296/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3.2c0-1 .8-1.8 2-1.8s2 .8 2 1.8V16"/></svg>LinkedIn</a>
-        <a href="assets/Priya-Resume-2026.pdf" class="resume-btn" download="Priya-Resume-2026.pdf" onclick="return downloadResume(event);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9 14l3 3 3-3"/></svg><span>Download résumé ↓</span></a>
       </div>
-      <div class="case-hero-img" style="margin:0;flex:0 0 auto;">
-        <img src="assets/resume-preview.jpg" width="1821" height="2573" alt="Preview of Priya's resume" loading="lazy" decoding="async" style="box-shadow:0 8px 28px rgba(0,0,0,0.22);border-radius:8px;">
+      <div class="resume-col rv" style="margin:0;padding-top:40px;min-width:0;">
+        <a href="assets/Priya-Resume-2026.pdf" class="resume-btn" download="Priya-Resume-2026.pdf" onclick="return downloadResume(event);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9 14l3 3 3-3"/></svg><span>Download résumé ↓</span></a>
+        <div class="case-hero-img" style="margin:16px 0 0;">
+          <img src="assets/resume-preview.jpg" width="2318" height="3275" alt="Preview of Priya's resume" loading="lazy" decoding="async" style="box-shadow:0 8px 28px rgba(0,0,0,0.22);border-radius:8px;">
+        </div>
       </div>
     </div>
   </div>
