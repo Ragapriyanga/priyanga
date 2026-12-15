@@ -352,14 +352,21 @@
   #view-maxxweb .case-hero-img img{ width:100%; height:auto; max-width:none; }
   #view-bidfx .case-hero-img{ display:block; }
   #view-bidfx .case-hero-img img{ width:100%; height:auto; max-width:none; }
-  #view-contact .case-hero-img{ display:block; }
-  #view-contact .case-hero-img img{ width:100%; height:auto; max-width:520px; }
+  #view-contact .case-hero-img{ display:inline-block; }
+  #view-contact .case-hero-img img{ width:auto; height:min(58vh,600px); max-width:100%; }
   #view-contact .contact-cols{ flex-wrap:nowrap; }
   #view-contact .resume-col{ flex:1 1 380px; }
   #view-contact .case-top{ flex:0 1 320px; }
+  #view-contact .resume-icon-btn{
+    position:absolute; top:10px; right:10px; display:flex; align-items:center; justify-content:center;
+    width:24px; height:24px; color:var(--accent-deep); filter:drop-shadow(0 1px 3px rgba(0,0,0,0.35));
+    transition:color 0.2s ease, transform 0.2s ease; z-index:2;
+  }
+  #view-contact .resume-icon-btn:hover{ color:var(--accent); transform:translateY(-1px); }
+  #view-contact .resume-icon-btn svg{ width:100%; height:100%; }
   @media (max-width:760px){
     #view-contact .contact-cols{ flex-wrap:wrap; }
-    #view-contact .case-hero-img img{ max-width:100%; }
+    #view-contact .case-hero-img img{ width:100%; height:auto; max-width:100%; }
   }
   /* the one remaining scrolly-frame (legacy UI screenshot) should fill its box
      edge to edge too, same width as the intro image, with no sunken fill
@@ -935,8 +942,8 @@
         </div>
       </div>
       <div class="resume-col rv" style="margin:0;padding-top:40px;min-width:0;">
-        <a href="assets/Priya-Resume-2026.pdf" class="resume-btn" download="Priya-Resume-2026.pdf" onclick="return downloadResume(event);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9 14l3 3 3-3"/></svg><span>Download résumé ↓</span></a>
-        <div class="case-hero-img" style="margin:16px 0 0;">
+        <div class="case-hero-img" style="margin:0;position:relative;">
+          <a href="assets/Priya-Resume-2026.pdf" class="resume-icon-btn" download="Priya-Resume-2026.pdf" onclick="return downloadResume(event);" aria-label="Download résumé" title="Download résumé"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v10m0 0l-4-4m4 4l4-4"/><path d="M5 18h14"/></svg></a>
           <img src="assets/resume-preview.jpg" width="2318" height="3275" alt="Preview of Priya's resume" loading="lazy" decoding="async" style="box-shadow:0 8px 28px rgba(0,0,0,0.22);border-radius:8px;">
         </div>
       </div>
