@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>priyaDesigns</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="priyaDesigns - Priya, UX/UI Designer. FX and fintech, web and mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,380;0,9..144,460;1,9..144,480&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+
+  /* ============ TOKENS ============ */
+  :root{
+    --font-display:'Fraunces', 'Iowan Old Style', serif;
+    --font-body:'Inter', -apple-system, 'Segoe UI', sans-serif;
+    --font-mono:'IBM Plex Mono', ui-monospace, monospace;
+
+    --bg:#F7F6F3;
+    --text:#13120F;
+    --text-muted:#6B6A64;
+    --text-faint:#A7A59C;
+    --hair:rgba(19,18,15,0.1);
+    --accent:#16B1FF;
+    --accent-deep:#0B6FA8;
+    --surface-sunken:#ECEBE7;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#2E3137;
+      --text:#F3F2EE;
+      --text-muted:#9397A1;
+      --text-faint:#6B6E76;
+      --hair:rgba(243,242,238,0.1);
+      --accent:#16B1FF;
+      --accent-deep:#0B6FA8;
+      --surface-sunken:#26282D;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#2E3137;
+    --text:#F3F2EE;
+    --text-muted:#9397A1;
+    --text-faint:#6B6E76;
+    --hair:rgba(243,242,238,0.1);
+    --accent:#16B1FF;
+    --accent-deep:#0B6FA8;
+    --surface-sunken:#26282D;
+    color-scheme: dark;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; overflow-anchor:none; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+  body{
+    margin:0; background:var(--bg); color:var(--text); font-family:var(--font-body);
+    font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  [hidden]{ display:none !important; }
+  em{ font-style:italic; font-family:var(--font-display); color:var(--accent); }
+  a{ color:inherit; }
+
+  /* left-aligned page layout (no auto-centering) */
+  .wrap{ max-width:860px; margin:0; padding:0 28px; }
+  .wrap-wide{ max-width:1180px; margin:0; padding:0 28px; }
+
+  .mono{ font-family:var(--font-mono); font-size:11.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-faint); }
+
+  /* ============ NAV ============ */
+  header.nav{
+    position:sticky; top:0; z-index:40; background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+  }
+  .nav-row{
+    width:100%; margin:0; padding:24px 28px;
+    display:grid; grid-template-columns:1fr auto 1fr; align-items:center; column-gap:16px;
+    box-sizing:border-box;
+  }
+  .wordmark{ grid-column:3; justify-self:end; font-family:var(--font-display); font-style:italic; font-size:18px; text-decoration:none; color:var(--text); flex-shrink:0; }
+  .wordmark span{ font-style:normal; color:var(--accent); }
+  nav.links{ grid-column:2; justify-self:center; display:flex; align-items:center; gap:28px; flex-wrap:wrap; row-gap:8px; }
+  nav.links a{ text-decoration:none; font-size:13.5px; color:var(--text-muted); transition:color 0.2s ease, border-color 0.2s ease; border-bottom:1.5px solid transparent; padding-bottom:3px; }
+  @media (max-width:760px){
+    .nav-row{ display:flex; flex-direction:column; align-items:center; gap:14px; }
+    .wordmark{ justify-self:auto; }
+  }
+  @media (max-width:560px){
+    nav.links{ gap:14px 16px; }
+    nav.links a{ font-size:12px; }
+  }
+  nav.links a:hover{ color:var(--accent); border-color:var(--accent); }
+  nav.links a.active{ color:var(--text); border-color:var(--accent); }
+  .theme-toggle{
+    appearance:none; border:none; background:transparent; color:var(--text-muted); cursor:pointer;
+    width:22px; height:22px; display:flex; align-items:center; justify-content:center; padding:0;
+  }
+  .theme-toggle:hover{ color:var(--accent); }
+  .theme-toggle svg{ width:16px; height:16px; }
+  .icon-sun{ display:none; } .icon-moon{ display:block; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .icon-sun{ display:block; }
+    :root:not([data-theme="light"]) .icon-moon{ display:none; }
+  }
+  :root[data-theme="dark"] .icon-sun{ display:block; }
+  :root[data-theme="dark"] .icon-moon{ display:none; }
+
+  /* ============ REVEAL ============ */
+  .rv{ opacity:0; transform:translateY(14px); transition:opacity 0.9s cubic-bezier(.16,1,.3,1), transform 0.9s cubic-bezier(.16,1,.3,1); will-change:opacity, transform; }
+  .rv.in{ opacity:1; transform:translateY(0); }
+  /* where supported, tie the fade directly to scroll position so it eases smoothly
+     whether the page is scrolling down (revealing) or up (un-revealing) */
+  @supports (animation-timeline: view()) {
+    @keyframes rv-reveal{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:translateY(0); } }
+    .rv, .rv.in{
+      opacity:1; transform:none; will-change:auto;
+      animation:rv-reveal linear both;
+      animation-timeline:view();
+      animation-range:entry 0% cover 32%;
+    }
+  }
+
+  /* ============ HERO (centered) ============ */
+  .hero{ position:relative; padding:min(16vh,130px) 28px 130px; text-align:center; }
+  .hero-inner{ position:relative; z-index:2; max-width:1040px; margin:0 auto; }
+  .hero h1{
+    font-family:var(--font-display); font-weight:460; font-size:clamp(22px,2.9vw,34px);
+    line-height:1.35; margin:18px 0 0; letter-spacing:-0.01em; white-space:normal;
+  }
+  .hero .sub{ margin-top:20px; display:block; font-size:14px; color:var(--text-muted); }
+  .hero-cta{
+    display:inline-flex; align-items:center; gap:10px; margin-top:42px; text-decoration:none;
+    background:var(--accent-deep); color:#FFFFFF; font-family:var(--font-mono); font-size:12.5px;
+    letter-spacing:0.05em; text-transform:uppercase; padding:15px 28px; border-radius:999px;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .hero-cta:hover{ background:var(--accent); transform:translateY(-1px); }
+  .hero-cta svg{ width:14px; height:14px; transition:transform 0.2s ease; }
+  .hero-cta:hover svg{ transform:translateX(3px); }
+
+  /* ============ PASSWORD GATE (projects section) ============ */
+  .lock-screen{
+    min-height:calc(100vh - 102px); display:flex; flex-direction:column; justify-content:center;
+    max-width:420px; margin:0 auto;
+  }
+  .lock-screen .mono{ display:block; margin-bottom:16px; }
+  .lock-title{ font-family:var(--font-display); font-weight:460; font-size:clamp(28px,4vw,38px); margin:0; }
+  .lock-sub{ margin:14px 0 0; color:var(--text-muted); font-size:15px; }
+  .lock-form{ display:flex; gap:10px; margin-top:28px; flex-wrap:wrap; }
+  .lock-input{
+    flex:1 1 180px; min-width:0; font-family:var(--font-body); font-size:15px; color:var(--text);
+    background:var(--surface-sunken); border:1px solid var(--hair); border-radius:10px;
+    padding:13px 16px; outline:none; transition:border-color 0.2s ease;
+  }
+  .lock-input:focus{ border-color:var(--accent); }
+  .lock-submit{ margin-top:0; flex:0 0 auto; border:none; cursor:pointer; }
+  .lock-error{ margin:14px 0 0; font-size:13.5px; color:#E2574C; min-height:1em; }
+  .lock-screen.shake .lock-input{ animation:lock-shake 0.4s ease; }
+  @keyframes lock-shake{
+    10%,90%{ transform:translateX(-1px); }
+    20%,80%{ transform:translateX(2px); }
+    30%,50%,70%{ transform:translateX(-4px); }
+    40%,60%{ transform:translateX(4px); }
+  }
+
+  /* floating UX term pills - dimmed so they stay background texture and the CTA keeps the eye */
+  .term-pill{
+    position:absolute; z-index:1; white-space:nowrap; pointer-events:none;
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--text-faint); border:1.3px solid var(--hair); border-radius:999px;
+    background:color-mix(in srgb, var(--text) 3%, transparent);
+    padding:8px 16px; opacity:0.5; animation:termRise 0.8s cubic-bezier(.2,.8,.2,1) both, termFloat ease-in-out infinite both;
+  }
+  @keyframes termRise{ 0%{ opacity:0; transform:translateY(70px); } 100%{ opacity:0.5; transform:translateY(0); } }
+  @keyframes termFloat{ 0%,100%{ transform:translateY(0) rotate(0deg); } 50%{ transform:translateY(-14px) rotate(-3deg); } }
+  .term-1 { top:16.5%; left:91.5%; animation-duration:0.8s, 7.8s; animation-delay:0s, 0.8s; }
+  .term-2 { top:58.5%; left:15.2%; animation-duration:0.8s, 6.9s; animation-delay:0.7s, 1.5s; }
+  .term-3 { top:4.4%;  left:32.9%; animation-duration:0.8s, 7.2s; animation-delay:1.3s, 2.1s; }
+  .term-4 { top:8.1%;  left:52.7%; animation-duration:0.8s, 8s;   animation-delay:0.3s, 1.1s; }
+  .term-5 { top:86.2%; left:41.4%; animation-duration:0.8s, 6.5s; animation-delay:1.7s, 2.5s; }
+  .term-6 { top:30.2%; left:1.7%;  animation-duration:0.8s, 7.1s; animation-delay:0.9s, 1.7s; }
+  .term-7 { top:75.9%; left:31.1%; animation-duration:0.8s, 8.4s; animation-delay:0.2s, 1.0s; }
+  .term-8 { top:87.4%; left:8.5%;  animation-duration:0.8s, 6.8s; animation-delay:1.5s, 2.3s; }
+  .term-9 { top:60.9%; left:23.8%; animation-duration:0.8s, 7.6s; animation-delay:0.5s, 1.3s; }
+  .term-10{ top:19.8%; left:69.4%; animation-duration:0.8s, 7.3s; animation-delay:1.1s, 1.9s; }
+  .term-11{ top:75.7%; left:20.4%; animation-duration:0.8s, 8.1s; animation-delay:0.8s, 1.6s; }
+  .term-12{ top:22.6%; left:82.5%; animation-duration:0.8s, 6.6s; animation-delay:1.9s, 2.7s; }
+  .term-13{ top:55.2%; left:5.1%;  animation-duration:0.8s, 7.9s; animation-delay:0.4s, 1.2s; }
+  .term-14{ top:15.5%; left:8.8%;  animation-duration:0.8s, 7.4s; animation-delay:1.3s, 2.1s; }
+  .term-15{ top:42.5%; left:12.5%; animation-duration:0.8s, 6.9s; animation-delay:0.6s, 1.4s; }
+  .term-16{ top:54.9%; left:78.9%; animation-duration:0.8s, 7.5s; animation-delay:1.7s, 2.5s; }
+  .term-17{ top:79.6%; left:90.7%; animation-duration:0.8s, 7.0s; animation-delay:1.0s, 1.8s; }
+  .term-18{ top:70.1%; left:1.7%;  animation-duration:0.8s, 7.7s; animation-delay:0.6s, 1.4s; }
+  .term-19{ top:76.3%; left:65.8%; animation-duration:0.8s, 6.7s; animation-delay:1.8s, 2.6s; }
+  .term-20{ top:75.5%; left:79.3%; animation-duration:0.8s, 8.2s; animation-delay:0.9s, 1.7s; }
+  .term-21{ top:61.66%; left:67.44%; animation-duration:0.8s, 7.4s; animation-delay:1.2s, 2.0s; }
+  .term-22{ top:10.56%; left:43.97%; animation-duration:0.8s, 6.9s; animation-delay:0.5s, 1.3s; }
+  .term-23{ top:5.20%;  left:72.67%; animation-duration:0.8s, 8.0s; animation-delay:1.6s, 2.4s; }
+  @media (max-width:900px){ .term-pill{ display:none; } }
+
+  /* ============ SECTION RHYTHM ============ */
+  section{ padding:96px 0; }
+  .section-head{ margin-bottom:56px; }
+  .section-head h2{ font-family:var(--font-display); font-weight:460; font-size:clamp(28px,4vw,42px); margin:14px 0 0; max-width:16ch; }
+
+  hr.hair{ border:none; border-top:1px solid var(--hair); margin:0; }
+
+  /* ============ PROCESS ============ */
+  .process-list{ display:flex; flex-direction:column; }
+  .process-row{
+    display:grid; grid-template-columns:52px 1fr; gap:20px; padding:22px 0; border-top:1px solid var(--hair);
+    align-items:baseline;
+  }
+  .process-list .process-row:last-child{ border-bottom:1px solid var(--hair); }
+  .process-row .pn{ font-family:var(--font-mono); font-size:12px; color:var(--accent); }
+  .process-row h4{ font-family:var(--font-body); font-weight:600; font-size:16.5px; margin:0; }
+  .process-row p{ margin:4px 0 0; color:var(--text-muted); font-size:14.5px; max-width:54ch; }
+  .process-img{ margin-top:16px; max-width:460px; aspect-ratio:16/10; border-radius:10px; overflow:hidden; background:var(--surface-sunken); }
+  .process-img img{ width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+  .process-row ul{ margin:10px 0 0; padding-left:18px; color:var(--text-muted); font-size:14.5px; max-width:54ch; }
+  .process-row ul li{ margin-top:6px; }
+  .process-row ul li:first-child{ margin-top:0; }
+
+  /* ============ ABOUT / CONTACT ============ */
+  .prose p{ max-width:60ch; color:var(--text-muted); font-size:16.5px; }
+  .prose p + p{ margin-top:16px; }
+  .contact-list{ margin-top:36px; display:flex; flex-direction:column; gap:14px; }
+  .contact-list a{ text-decoration:none; font-size:17px; display:inline-flex; align-items:center; gap:10px; width:fit-content; }
+  .contact-list a:hover{ color:var(--accent); }
+  .contact-list svg{ width:15px; height:15px; color:var(--text-faint); }
+  .contact-row{ display:flex; align-items:center; gap:6px; }
+  .copy-btn{
+    appearance:none; border:none; background:transparent; cursor:pointer; color:var(--text-faint);
+    width:26px; height:26px; display:flex; align-items:center; justify-content:center; border-radius:6px;
+    flex-shrink:0; transition:color 0.15s ease, background 0.15s ease;
+  }
+  .copy-btn:hover{ color:var(--accent-deep); background:var(--surface-sunken); }
+  .copy-btn svg{ width:14px; height:14px; }
+  .copy-btn .icon-check{ display:none; }
+  .copy-btn.is-copied{ color:#1E9E6B; }
+  .copy-btn.is-copied .icon-copy{ display:none; }
+  .copy-btn.is-copied .icon-check{ display:block; }
+  .contact-list a.resume-btn, .toggle-info .contact-list a.resume-btn{
+    margin-top:6px; text-decoration:none; background:var(--accent-deep); color:#FFFFFF; font-family:var(--font-mono);
+    font-size:12px; letter-spacing:0.04em; text-transform:uppercase; padding:10px 18px; border-radius:999px;
+    gap:8px; transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .contact-list a.resume-btn:hover, .toggle-info .contact-list a.resume-btn:hover{
+    color:#FFFFFF; background:var(--accent); transform:translateY(-1px);
+  }
+  .contact-list a.resume-btn svg{ color:#FFFFFF; }
+
+  /* ============ ABOUT PHOTO ============ */
+  .about-row{ display:flex; gap:56px; align-items:flex-start; flex-wrap:wrap; justify-content:space-between; }
+  .about-left{ display:flex; flex-direction:column; gap:40px; flex:1 1 420px; min-width:260px; }
+  .about-photo-big{ width:320px; height:400px; border-radius:50%; overflow:hidden; flex-shrink:0; background:var(--surface-sunken); margin-top:-150px; border:3px solid #5C7488; box-sizing:border-box; }
+  .about-photo-big img{ width:100%; height:100%; object-fit:cover; object-position:center 3%; display:block; transform:scaleX(-1); }
+  @media (max-width:900px){ .about-photo-big{ width:230px; height:290px; margin-top:0; } }
+  @media (max-width:640px){ .about-photo-big{ width:170px; height:215px; margin-top:0; } }
+
+  /* ============ ROUND TOGGLE ============ */
+  .toggle-block{
+    display:flex; flex-direction:column; align-items:flex-start; gap:20px; flex:0 0 auto;
+  }
+  .toggle-info{
+    flex:none; width:300px; max-width:calc(100vw - 56px); max-height:0; opacity:0; overflow:hidden;
+    transition:max-height 0.5s cubic-bezier(.4,0,.2,1), opacity 0.4s ease;
+  }
+  .toggle-block.is-on .toggle-info{ max-height:420px; opacity:1; }
+  .toggle-info-pad{ padding:4px 0; min-width:0; }
+  .toggle-info h3{ font-family:var(--font-display); font-weight:460; font-style:italic; font-size:24px; margin:0; white-space:nowrap; }
+  .toggle-info p{ margin:12px 0 0; color:var(--text-muted); font-size:15px; max-width:40ch; }
+  .toggle-info .contact-list{ margin-top:20px; gap:10px; }
+  .toggle-info .contact-list a{ font-size:15px; }
+
+  .toggle-control{ display:flex; flex-direction:column; align-items:flex-start; gap:12px; flex-shrink:0; }
+  .toggle-hint{
+    font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--text-faint); display:flex; align-items:center; gap:6px;
+  }
+  .toggle-hint svg{ width:18px; height:18px; color:var(--accent); animation:hintNudge 1.6s ease-in-out infinite; }
+  @keyframes hintNudge{ 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(3px,4px); } }
+
+  .big-toggle{
+    appearance:none; cursor:pointer; width:92px; height:92px; border-radius:50%;
+    border:2px solid var(--accent); background:transparent; position:relative; padding:0;
+    transition:background 0.4s ease;
+  }
+  .big-toggle .toggle-knob{
+    position:absolute; top:12px; left:50%; transform:translateX(-50%);
+    width:16px; height:16px; border-radius:50%; background:var(--accent);
+    transition:top 0.4s cubic-bezier(.4,0,.2,1), background 0.3s ease;
+  }
+  .big-toggle[aria-checked="true"]{ background:var(--accent-deep); border-color:var(--accent-deep); }
+  .big-toggle[aria-checked="true"] .toggle-knob{ top:64px; background:#FFFFFF; }
+  .toggle-state{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.08em; color:var(--text-faint); }
+
+  @media (max-width:640px){
+    .about-row{ gap:32px; }
+    .toggle-info{ width:100%; max-width:none; }
+  }
+
+  footer{ padding:48px 0 72px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  footer, footer a{ font-size:12.5px; color:var(--text-faint); text-decoration:none; }
+  footer a:hover{ color:var(--text); }
+
+  .back-row{ padding:28px 0 0; }
+  .back-link{ text-decoration:none; font-size:13px; color:var(--text-muted); }
+  .back-link:hover{ color:var(--accent); }
+
+  /* ============ CASE STUDY ============ */
+  /* MaxxWeb/MaxxGo: text and images now share one column width (.wrap), so
+     centering it keeps even whitespace on both sides without the two edges
+     drifting apart the way .wrap vs .wrap-wide used to */
+  #view-maxxweb .wrap, #view-maxxgo .wrap, #view-bidfx .wrap, #view-process .wrap, #view-about .wrap-wide, #view-contact .wrap{ margin:0 auto; }
+  .case-top{ padding:40px 0 20px; }
+  .case-top .mono{ display:block; margin-bottom:16px; }
+  .case-top h1{ font-family:var(--font-display); font-weight:460; font-size:clamp(34px,6vw,60px); margin:0; max-width:18ch; }
+  .case-facts{
+    display:flex; flex-wrap:wrap; gap:8px 22px; margin:28px 0 0; padding:20px 0; border-top:1px solid var(--hair); border-bottom:1px solid var(--hair);
+    font-size:13.5px; color:var(--text-muted);
+  }
+  .case-facts b{ color:var(--text); font-weight:600; }
+  .case-para{ margin:40px 0 0; max-width:64ch; font-size:17px; color:var(--text-muted); }
+
+  /* height lives on each image, not the wrapper - a wrapper height clipped
+     anything that wrapped to a 2nd row once MaxxGo's hero grew to 4 images */
+  .case-hero-img{
+    margin-top:48px; display:flex; align-items:flex-start; justify-content:flex-start; gap:14px; flex-wrap:wrap;
+  }
+  /* MaxxGo's hero row: the 4 screens land stacked in the middle, pause a beat,
+     then fan outward to their normal positions - a one-time arrival flourish */
+  #view-maxxgo .case-hero-img img{ animation:maxxgoHeroDisperse 2.2s cubic-bezier(.45,0,.15,1) both; }
+  #view-maxxgo .case-hero-img img:nth-child(1){ --hx:208%; --hr:-6deg; z-index:1; }
+  #view-maxxgo .case-hero-img img:nth-child(2){ --hx:100%; --hr:-3deg; z-index:2; }
+  #view-maxxgo .case-hero-img img:nth-child(3){ --hx:-12%; --hr:3deg; z-index:3; }
+  #view-maxxgo .case-hero-img img:nth-child(4){ --hx:-118%; --hr:6deg; z-index:4; }
+  @keyframes maxxgoHeroDisperse{
+    0%{ transform:translateX(var(--hx)) scale(0.94) rotate(var(--hr)); opacity:1; }
+    22%{ transform:translateX(var(--hx)) scale(0.96) rotate(var(--hr)); opacity:1; }
+    100%{ transform:translateX(0) scale(1) rotate(0deg); opacity:1; }
+  }
+  .case-hero-img img{ height:min(50vh,440px); width:auto; max-width:100%; object-fit:contain; border-radius:10px; display:block; cursor:zoom-in; }
+  /* MaxxWeb keeps only two images now (intro + first process step) - give them
+     the same width so they sit evenly in the column; height can still differ */
+  #view-maxxweb .case-hero-img{ display:block; }
+  #view-maxxweb .case-hero-img img{ width:100%; height:auto; max-width:none; }
+  #view-bidfx .case-hero-img{ display:block; }
+  #view-bidfx .case-hero-img img{ width:100%; height:auto; max-width:none; }
+  /* the one remaining scrolly-frame (legacy UI screenshot) should fill its box
+     edge to edge too, same width as the intro image, with no sunken fill
+     showing around it */
+  #view-maxxweb .scrolly-frame{ height:auto; background:transparent; }
+  #view-maxxweb .scrolly-frame img{ width:100%; height:auto; object-fit:contain; }
+  .img-cap{ margin:12px 0 0; font-size:12.5px; color:var(--text-faint); }
+
+  .shot-row{ margin-top:20px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .shot-row .shot{ border-radius:8px; overflow:hidden; background:var(--text); aspect-ratio:375/812; }
+  .shot-row .shot img{ width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in; }
+  @media (max-width:620px){ .shot-row{ grid-template-columns:repeat(2,1fr); } }
+
+  .case-outcome{ margin-top:48px; padding-top:32px; border-top:1px solid var(--hair); }
+  .case-outcome .mono{ display:block; margin-bottom:10px; }
+  .case-outcome p{ max-width:60ch; font-size:17px; color:var(--text-muted); }
+
+  /* ============ PROJECTS CAROUSEL (centered, image-above-text) ============ */
+  /* center the whole carousel vertically in the space under the nav, instead of
+     anchoring it to the top with empty space left below */
+  #view-work .wrap-wide{ min-height:calc(100vh - 102px); display:flex; flex-direction:column; justify-content:center; }
+  .carousel{ margin-top:16px; position:relative; }
+  .carousel-track{
+    display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -ms-overflow-style:none;
+  }
+  .carousel-track::-webkit-scrollbar{ display:none; }
+  .project-card{
+    scroll-snap-align:start; flex:0 0 100%; min-width:0; width:100%;
+    text-decoration:none; color:inherit; padding:16px 60px; box-sizing:border-box;
+  }
+  .project-card-inner{
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    max-width:900px; margin:0 auto;
+  }
+  .project-card .work-figure{
+    width:100%; max-width:720px; height:min(38vh,360px); margin:44px 0 0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .project-text{ width:100%; max-width:720px; }
+  .project-text h3{ font-family:var(--font-display); font-weight:460; font-style:italic; font-size:clamp(24px,3.6vw,34px); margin:8px 0 0; }
+  .work-index{ font-family:var(--font-mono); font-size:12px; color:var(--text-faint); }
+  .project-facts{ display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:14px; font-size:13px; color:var(--text-muted); }
+  .project-facts b{ color:var(--text); font-weight:600; }
+  .work-desc{ margin-top:12px; color:var(--text-muted); max-width:62ch; font-size:15.5px; }
+  .work-link{ display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-size:13.5px; color:var(--text); }
+  .project-card:hover .work-link{ color:var(--accent); }
+  .work-link svg{ width:13px; height:13px; transition:transform 0.2s ease; }
+  .project-card:hover .work-link svg{ transform:translateX(3px); }
+  .work-link.is-disabled{ color:var(--text-faint); cursor:default; }
+  .project-card.is-placeholder:hover .work-link.is-disabled{ color:var(--text-faint); }
+
+  /* ---- device mockups that frame the carousel screenshots, with a hover "fan" of extra screens ---- */
+  .mockup-stack{ position:relative; }
+  .mockup-stack.is-browser{ height:100%; width:auto; max-width:100%; aspect-ratio:16/10.4; }
+  .mockup-stack.is-phone{ height:100%; width:auto; max-width:100%; aspect-ratio:375/812; margin:0 auto; }
+  .mockup-layer{ position:absolute; inset:0; transition:opacity 0.5s ease, transform 0.5s cubic-bezier(.2,.7,.3,1); }
+  .mockup-layer.is-ghost{ z-index:1; opacity:0; pointer-events:none; transform:translate(0,0) scale(0.9) rotate(0deg); }
+  .mockup-layer.is-main{ z-index:2; }
+  /* fan the ghost screens out automatically once the card has loaded, rather than only on hover */
+  @keyframes fanGhostA{ 0%{ opacity:0; transform:translate(0,0) scale(0.9) rotate(0deg); } 100%{ opacity:1; transform:translate(-20%,-9%) scale(0.88) rotate(-6deg); } }
+  @keyframes fanGhostB{ 0%{ opacity:0; transform:translate(0,0) scale(0.9) rotate(0deg); } 100%{ opacity:1; transform:translate(20%,10%) scale(0.88) rotate(6deg); } }
+  /* narrow phone mockups need a much bigger percentage offset than browser ones
+     to peek out by a similar, clearly-visible amount */
+  @keyframes fanGhostAPhone{ 0%{ opacity:0; transform:translate(0,0) scale(0.9) rotate(0deg); } 100%{ opacity:1; transform:translate(-48%,-7%) scale(0.86) rotate(-9deg); } }
+  @keyframes fanGhostBPhone{ 0%{ opacity:0; transform:translate(0,0) scale(0.9) rotate(0deg); } 100%{ opacity:1; transform:translate(48%,9%) scale(0.86) rotate(9deg); } }
+  .mockup-layer.ghost-a{ animation:fanGhostA 1.8s 0.25s cubic-bezier(.2,.7,.3,1) both; }
+  .mockup-layer.ghost-b{ animation:fanGhostB 1.8s 0.25s cubic-bezier(.2,.7,.3,1) both; }
+  .work-figure.is-phone .mockup-layer.ghost-a{ animation-name:fanGhostAPhone; }
+  .work-figure.is-phone .mockup-layer.ghost-b{ animation-name:fanGhostBPhone; }
+
+  .mockup-browser{
+    width:100%; height:100%; border-radius:10px; overflow:hidden; border:1px solid var(--hair);
+    background:var(--surface-sunken); box-shadow:0 24px 48px -28px rgba(0,0,0,0.3), 0 2px 5px rgba(0,0,0,0.12);
+    display:flex; flex-direction:column; transition:transform 0.6s cubic-bezier(.2,.7,.3,1);
+  }
+  .project-card:hover .mockup-layer.is-main .mockup-browser{ transform:scale(1.02); }
+  .mockup-bar{ display:flex; align-items:center; gap:4px; padding:4px 8px; background:var(--surface-sunken); border-bottom:1px solid var(--hair); flex-shrink:0; }
+  .mockup-bar .mockup-dot{ width:4px; height:4px; border-radius:50%; background:var(--hair); flex-shrink:0; }
+  .mockup-bar .mockup-dot:nth-child(1){ background:#FF5F57; }
+  .mockup-bar .mockup-dot:nth-child(2){ background:#FEBC2E; }
+  .mockup-bar .mockup-dot:nth-child(3){ background:#28C840; }
+  .mockup-bar .mockup-url{
+    flex:1; margin-left:3px; background:var(--bg); border-radius:3px; padding:1.5px 7px;
+    font-family:var(--font-mono); font-size:8px; color:var(--text-faint);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .mockup-screen{ flex:1; min-height:0; background:var(--text); position:relative; }
+  .mockup-screen img{ width:100%; height:100%; object-fit:cover; object-position:top center; display:block; }
+  .mockup-screen img[src*="bidfx-session-routes"]{ object-position:left top; }
+  .mockup-screen.is-placeholder{
+    display:flex; align-items:center; justify-content:center; color:var(--text-faint);
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.04em; text-transform:uppercase; text-align:center; padding:0 20px;
+  }
+
+  .work-figure.is-phone{ display:flex; align-items:center; justify-content:center; }
+  .mockup-phone{
+    position:relative; width:100%; height:100%;
+    background:linear-gradient(165deg,#2a2a2d,#0b0b0c 55%); border-radius:8px; padding:9px;
+    box-shadow:0 24px 48px -28px rgba(0,0,0,0.35), 0 2px 5px rgba(0,0,0,0.15), inset 0 0 0 1px rgba(255,255,255,0.06);
+    transition:transform 0.6s cubic-bezier(.2,.7,.3,1);
+  }
+  .project-card:hover .mockup-layer.is-main .mockup-phone{ transform:scale(1.02); }
+  .mockup-phone-screen{ width:100%; height:100%; border-radius:5px; overflow:hidden; background:var(--text); box-shadow:inset 0 0 0 1px rgba(255,255,255,0.05); }
+  .mockup-phone-screen img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .mockup-phone-notch{
+    position:absolute; top:9px; left:50%; transform:translateX(-50%);
+    width:56px; height:14px; background:#0b0b0c; border-radius:4px; z-index:1;
+  }
+  @media (max-width:760px){
+    .project-card{ padding:16px 44px; gap:18px; }
+    .project-card .work-figure{ height:min(32vh,300px); margin:32px 0 0; }
+  }
+  /* shorter laptop-height viewports (e.g. 1280x720): trim the figure so the
+     whole card - including the "View case study" link - still fits without
+     scrolling, same fix as the mobile rule above but keyed off height, not width */
+  @media (max-height:760px) and (min-width:761px){
+    .project-card .work-figure{ height:min(30vh,260px); margin:22px 0 0; }
+  }
+
+  .car-btn{
+    appearance:none; cursor:pointer; border:none; border-radius:50%;
+    background:color-mix(in srgb, var(--text) 8%, transparent);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    width:40px; height:40px; display:flex; align-items:center; justify-content:center; color:var(--text);
+    position:absolute; top:50%; transform:translateY(-50%); z-index:3;
+    transition:background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+  .car-btn:hover{ background:color-mix(in srgb, var(--accent) 16%, transparent); color:var(--accent); }
+  .car-btn:disabled{ opacity:0.25; cursor:default; }
+  .car-btn:disabled:hover{ background:color-mix(in srgb, var(--text) 8%, transparent); color:var(--text); }
+  .car-btn svg{ width:16px; height:16px; }
+  #carPrev{ left:8px; }
+  #carNext{ right:8px; }
+  @media (max-width:760px){
+    .car-btn{ width:34px; height:34px; }
+    .car-btn svg{ width:14px; height:14px; }
+    #carPrev{ left:4px; }
+    #carNext{ right:4px; }
+  }
+
+  /* ============ SCROLLYTELLING CASE STUDY ============ */
+  .scrolly{ margin-top:16px; }
+  .scrolly-row{ display:grid; grid-template-columns:1fr 1.3fr; gap:48px; margin-top:80px; align-items:center; }
+  .scrolly-row:first-child{ margin-top:48px; }
+  .scrolly-text{ position:sticky; top:104px; }
+  .scrolly-text .mono{ display:block; margin-bottom:14px; }
+  .scrolly-text h3{ font-family:var(--font-display); font-weight:460; font-size:clamp(24px,3.4vw,34px); margin:0; max-width:14ch; }
+  .scrolly-text p{ margin:16px 0 0; max-width:38ch; color:var(--text-muted); font-size:15.5px; }
+  /* fixed width AND height so every step's image reads as the same size,
+     regardless of the source screenshot's own aspect ratio - object-fit:contain
+     shrinks each one to fit, centered, on a neutral sunken fill rather than
+     stretching some wider than others */
+  .scrolly-frame{
+    width:100%; height:min(42vh,360px); display:flex; align-items:center; justify-content:center;
+    background:var(--surface-sunken); border-radius:10px; overflow:hidden;
+  }
+  .scrolly-frame img{ width:100%; height:100%; object-fit:contain; display:block; cursor:zoom-in; }
+  /* mobile screenshots: no filled background behind the narrow image - show it
+     as an actual phone mockup instead, reusing the same bezel as the carousel */
+  .scrolly-row.no-frame{ grid-template-columns:1fr; max-width:60ch; }
+  .scrolly-row.no-frame .scrolly-text{ position:static; }
+  /* stacked variant: full-width text on top, image below instead of beside it */
+  .scrolly-row.is-stacked{ grid-template-columns:1fr; gap:28px; }
+  .scrolly-row.is-stacked .scrolly-text{ position:static; top:auto; }
+  .scrolly-row.is-stacked .scrolly-text h3{ max-width:none; }
+  .scrolly-row.is-stacked .scrolly-text p{ max-width:68ch; }
+  /* match the phone width to the intro row's image width (same height basis) */
+  .scrolly-frame.is-phone{ background:transparent; gap:20px; height:min(50vh,440px); }
+  .scrolly-frame.is-phone .mockup-stack{ height:100%; margin:0; }
+  .scrolly-frame.is-phone .mockup-phone-screen img{ width:100%; height:100%; object-fit:cover; cursor:zoom-in; }
+  /* MaxxGo's legacy-screen rows get the same stacked-then-fan-out move as the hero,
+     but scroll-triggered: held stacked until the row scrolls into view, then the
+     surrounding .rv/.in reveal (already used for every other section) releases it */
+  #view-maxxgo .scrolly-frame.is-phone .mockup-stack{
+    transition:transform 1.9s cubic-bezier(.45,0,.15,1), opacity 0.9s linear;
+    transform:translateX(var(--hx,0)) scale(0.94) rotate(var(--hr,0deg));
+    opacity:0.001;
+  }
+  #view-maxxgo .scrolly-row.rv.in .scrolly-frame.is-phone .mockup-stack{
+    transform:translateX(0) scale(1) rotate(0deg); opacity:1;
+  }
+  #view-maxxgo .scrolly-frame.is-phone .mockup-stack:nth-child(1){ --hx:208%; --hr:-6deg; z-index:1; }
+  #view-maxxgo .scrolly-frame.is-phone .mockup-stack:nth-child(2){ --hx:100%; --hr:-3deg; z-index:2; }
+  #view-maxxgo .scrolly-frame.is-phone .mockup-stack:nth-child(3){ --hx:-12%; --hr:3deg; z-index:3; }
+  #view-maxxgo .scrolly-frame.is-phone .mockup-stack:nth-child(4){ --hx:-118%; --hr:6deg; z-index:4; }
+  @media (max-width:760px){
+    .scrolly-row{ grid-template-columns:1fr; gap:16px; margin-top:56px; }
+    .scrolly-text{ position:static; top:auto; }
+    .scrolly-text p{ max-width:none; }
+    .scrolly-frame{ height:min(38vh,320px); }
+  }
+
+  /* ============ OTHER PROJECTS STRIP ============ */
+  .other-work{ margin-top:64px; padding-top:40px; border-top:1px solid var(--hair); }
+  .other-work .mono{ display:block; }
+  .other-work-list{ margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .other-work-card{
+    display:flex; align-items:center; gap:16px; text-decoration:none; color:inherit;
+    border:1px solid var(--hair); border-radius:10px; padding:14px; transition:border-color 0.2s ease;
+  }
+  .other-work-card:hover{ border-color:var(--accent); }
+  .other-work-card:hover .ow-arrow{ color:var(--accent); transform:translateX(3px); }
+  .ow-figure{ width:84px; height:64px; border-radius:7px; overflow:hidden; background:var(--text); flex-shrink:0; }
+  .ow-figure img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .ow-figure img[src*="bidfx-session-routes"]{ object-position:left top; }
+  .ow-figure.is-browser{ display:flex; flex-direction:column; background:var(--surface-sunken); border:1px solid var(--hair); }
+  .ow-figure.is-browser .ow-bar{ display:flex; align-items:center; gap:3px; padding:4px 6px; flex-shrink:0; }
+  .ow-figure.is-browser .ow-dot{ width:4px; height:4px; border-radius:50%; background:#d8d6cf; flex-shrink:0; }
+  .ow-figure.is-browser .ow-dot:nth-child(1){ background:#FF5F57; }
+  .ow-figure.is-browser .ow-dot:nth-child(2){ background:#FEBC2E; }
+  .ow-figure.is-browser .ow-dot:nth-child(3){ background:#28C840; }
+  .ow-figure.is-browser img{ flex:1; min-height:0; }
+  .ow-figure.is-phone{ background:#0b0b0c; display:flex; align-items:center; justify-content:center; padding:3px; }
+  .ow-figure.is-phone .ow-phone-screen{ width:100%; height:100%; border-radius:4px; overflow:hidden; }
+  .ow-meta{ flex:1; min-width:0; }
+  .ow-meta h4{ margin:0; font-family:var(--font-display); font-weight:460; font-style:italic; font-size:19px; }
+  .ow-meta span{ font-size:12.5px; color:var(--text-muted); }
+  .ow-arrow{ color:var(--text-faint); font-size:13px; transition:color 0.2s ease, transform 0.2s ease; flex-shrink:0; }
+  .ow-figure.is-browser .ow-placeholder{
+    flex:1; min-height:0; background:var(--text); display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:7px; letter-spacing:0.03em; text-transform:uppercase;
+    color:var(--bg); opacity:0.65; text-align:center; padding:2px 5px;
+  }
+
+  /* ============ CASE STUDY: IMAGE PLACEHOLDERS ============
+     used where a real screenshot isn't available yet (BidFX) - labelled
+     clearly as a placeholder rather than faking a screen */
+  .placeholder-row{ display:flex; gap:20px; flex-wrap:wrap; margin-top:28px; }
+  .placeholder-frame{
+    flex:1 1 260px; min-height:220px; border:1.5px dashed var(--hair); border-radius:10px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    padding:28px 20px; text-align:center; background:var(--surface-sunken);
+  }
+  .placeholder-frame .ph-icon{ color:var(--text-faint); }
+  .placeholder-frame .ph-icon svg{ width:26px; height:26px; }
+  .placeholder-frame .ph-label{ font-family:var(--font-mono); font-size:11px; letter-spacing:0.04em; text-transform:uppercase; color:var(--text-faint); }
+  .placeholder-frame .ph-caption{ font-size:13.5px; color:var(--text-muted); max-width:26ch; }
+
+  /* ============ LIGHTBOX ============ */
+  .lightbox{ position:fixed; inset:0; z-index:200; background:rgba(8,8,7,0.94); display:flex; align-items:center; justify-content:center; padding:40px; }
+  .lightbox[hidden]{ display:none !important; }
+  .lightbox .lb-img{ max-width:min(92vw,1100px); max-height:85vh; object-fit:contain; border-radius:6px; }
+  .lightbox .lb-close, .lightbox .lb-nav{
+    position:absolute; appearance:none; cursor:pointer; background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18); color:#F2F2F0; border-radius:50%;
+    width:44px; height:44px; display:flex; align-items:center; justify-content:center;
+  }
+  .lightbox .lb-close:hover, .lightbox .lb-nav:hover{ background:rgba(255,255,255,0.18); }
+  .lightbox .lb-close{ top:24px; right:24px; }
+  .lightbox .lb-close svg, .lightbox .lb-nav svg{ width:18px; height:18px; }
+  .lightbox .lb-prev{ left:24px; top:50%; transform:translateY(-50%); }
+  .lightbox .lb-next{ right:24px; top:50%; transform:translateY(-50%); }
+  .lightbox .lb-counter{ position:absolute; left:50%; bottom:28px; transform:translateX(-50%); font-family:var(--font-mono); font-size:12px; color:rgba(255,255,255,0.7); }
+
+  /* smooth shared-element morph between a clicked project thumbnail and its case-study hero image */
+  ::view-transition-group(project-hero){ animation-duration:0.5s; animation-timing-function:cubic-bezier(.2,.7,.2,1); }
+
+  @media (max-width:640px){
+    .hero{ padding:90px 24px 90px; }
+    section{ padding:64px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-row">
+    <a href="#top" class="wordmark">priya<span>Designs</span></a>
+    <nav class="links">
+      <a href="#top" data-nav="home">Home</a>
+      <a href="#work" data-nav="projects">Projects</a>
+      <a href="#process" data-nav="process">Process</a>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div id="view-home">
+  <section class="hero rv">
+    <span class="term-pill term-1" aria-hidden="true">UX Audits</span>
+    <span class="term-pill term-2" aria-hidden="true">Prototyping</span>
+    <span class="term-pill term-3" aria-hidden="true">Design Systems</span>
+    <span class="term-pill term-4" aria-hidden="true">White-labelling</span>
+    <span class="term-pill term-5" aria-hidden="true">Web &amp; Mobile</span>
+    <span class="term-pill term-6" aria-hidden="true">Wireframing</span>
+    <span class="term-pill term-7" aria-hidden="true">User Research</span>
+    <span class="term-pill term-8" aria-hidden="true">Usability Testing</span>
+    <span class="term-pill term-9" aria-hidden="true">Interaction Design</span>
+    <span class="term-pill term-10" aria-hidden="true">Accessibility</span>
+    <span class="term-pill term-11" aria-hidden="true">Design Tokens</span>
+    <span class="term-pill term-12" aria-hidden="true">Mobile-first</span>
+    <span class="term-pill term-13" aria-hidden="true">UX Audit</span>
+    <span class="term-pill term-14" aria-hidden="true">Component Library</span>
+    <span class="term-pill term-15" aria-hidden="true">Data Dictionary</span>
+    <span class="term-pill term-16" aria-hidden="true">Information Architecture</span>
+    <span class="term-pill term-17" aria-hidden="true">Design System</span>
+    <span class="term-pill term-18" aria-hidden="true">User Feedback</span>
+    <span class="term-pill term-19" aria-hidden="true">Iteration</span>
+    <span class="term-pill term-20" aria-hidden="true">Design Review</span>
+    <span class="term-pill term-21" aria-hidden="true">Responsiveness</span>
+    <span class="term-pill term-22" aria-hidden="true">Consistency</span>
+    <span class="term-pill term-23" aria-hidden="true">Visual Hierarchy</span>
+    <div class="hero-inner">
+      <h1>Hi, I'm Priya.<br>I design digital products that feel simple and easy to use.<br>My focus: solving the real problem, not just the pixels.</h1>
+      <span class="mono sub">UX/UI Designer · 5+ years</span>
+      <a href="#work" class="hero-cta">View Projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</div><!-- /view-home -->
+
+<div id="view-locked" class="case-view" hidden>
+  <div class="wrap lock-screen">
+    <span class="mono">Projects</span>
+    <h1 class="lock-title">This section is password protected.</h1>
+    <p class="lock-sub">Enter the password to view the case studies.</p>
+    <form id="lockForm" class="lock-form" autocomplete="off">
+      <input type="password" id="lockInput" class="lock-input" placeholder="Password" autocomplete="current-password" aria-label="Password">
+      <button type="submit" class="hero-cta lock-submit">Unlock <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="lock-error" id="lockError" aria-live="polite"></p>
+  </div>
+</div><!-- /view-locked -->
+
+<div id="view-work" class="case-view" hidden>
+  <div class="wrap-wide" style="padding-top:8px; margin:0 auto;">
+    <div class="carousel rv" id="projectCarousel">
+      <div class="carousel-track" id="carouselTrack">
+        <a class="project-card" href="#maxxweb">
+         <div class="project-card-inner">
+          <div class="work-figure">
+            <div class="mockup-stack is-browser">
+              <div class="mockup-layer is-ghost ghost-a">
+                <div class="mockup-browser">
+                  <div class="mockup-bar"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-url">maxxweb.app</span></div>
+                  <div class="mockup-screen"><img src="assets/maxxweb-new-dark.jpg" width="1600" height="1024" alt="MaxxWeb trading platform, dark theme" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+              <div class="mockup-layer is-ghost ghost-b">
+                <div class="mockup-browser">
+                  <div class="mockup-bar"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-url">maxxweb.app</span></div>
+                  <div class="mockup-screen"><img src="assets/maxxweb-old-real.jpg" width="1800" height="929" alt="MaxxWeb earlier version" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+              <div class="mockup-layer is-main">
+                <div class="mockup-browser">
+                  <div class="mockup-bar"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-url">maxxweb.app</span></div>
+                  <div class="mockup-screen"><img src="assets/maxxweb-new-light.jpg" width="1600" height="1024" alt="MaxxWeb trading platform" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-text">
+            <span class="work-index">01 / 03</span>
+            <h3>MaxxWeb</h3>
+            <div class="project-facts">
+              <span><b>Year</b> - Feb 2022 - Aug 2024</span>
+              <span><b>Platform</b> - Web</span>
+              <span><b>Role</b> - UI/UX Designer</span>
+            </div>
+            <p class="work-desc">A web FX trading platform redesigned into one consistent, white-labelled system.</p>
+            <span class="work-link">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+         </div>
+        </a>
+
+        <a class="project-card" href="#maxxgo">
+         <div class="project-card-inner">
+          <div class="work-figure is-phone">
+            <div class="mockup-stack is-phone">
+              <div class="mockup-layer is-ghost ghost-a">
+                <div class="mockup-phone">
+                  <div class="mockup-phone-notch"></div>
+                  <div class="mockup-phone-screen"><img src="assets/maxxgo-market-dark.png" width="750" height="1624" alt="MaxxGo market watchlist, dark theme" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+              <div class="mockup-layer is-ghost ghost-b">
+                <div class="mockup-phone">
+                  <div class="mockup-phone-notch"></div>
+                  <div class="mockup-phone-screen"><img src="assets/maxxgo-ticket-light.png" width="750" height="1624" alt="MaxxGo trade ticket, light theme" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+              <div class="mockup-layer is-main">
+                <div class="mockup-phone">
+                  <div class="mockup-phone-notch"></div>
+                  <div class="mockup-phone-screen"><img src="assets/maxxgo-ticket-dark.png" width="750" height="1624" alt="MaxxGo mobile trade ticket" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-text">
+            <span class="work-index">02 / 03</span>
+            <h3>MaxxGo</h3>
+            <div class="project-facts">
+              <span><b>Year</b> - Sept 2024 - Mar 2025</span>
+              <span><b>Platform</b> - Mobile</span>
+              <span><b>Role</b> - UI/UX Designer</span>
+            </div>
+            <p class="work-desc">Its mobile counterpart, rebuilt on one shared system for a much smaller screen.</p>
+            <span class="work-link">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+         </div>
+        </a>
+
+        <a class="project-card" href="#bidfx">
+         <div class="project-card-inner">
+          <div class="work-figure">
+            <div class="mockup-stack is-browser">
+              <div class="mockup-layer is-main">
+                <div class="mockup-browser">
+                  <div class="mockup-bar"><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-url">bidfx.com</span></div>
+                  <div class="mockup-screen"><img src="assets/bidfx-session-routes.png" width="4698" height="1714" alt="BidFX session routes admin screen" loading="lazy" decoding="async"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-text">
+            <span class="work-index">03 / 03</span>
+            <h3>BidFX</h3>
+            <div class="project-facts">
+              <span><b>Year</b> - Apr 2025 - Present</span>
+              <span><b>Platform</b> - Web</span>
+              <span><b>Role</b> - UI/UX Designer</span>
+              <span><b>Scope</b> - Self-service rollout</span>
+            </div>
+            <p class="work-desc">Turning a support-only enterprise app into one LPs and clients can use themselves.</p>
+            <span class="work-link">View case study <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+         </div>
+        </a>
+      </div>
+
+      <button type="button" class="car-btn" id="carPrev" aria-label="Previous project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <button type="button" class="car-btn" id="carNext" aria-label="Next project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div><!-- /view-work -->
+
+<div id="view-process" class="case-view" hidden>
+  <div class="wrap">
+    <div class="case-top rv">
+      <span class="mono">Process</span>
+      <h1>My process.</h1>
+    </div>
+    <div class="process-list rv" style="margin-top:40px;">
+      <div class="process-row"><span class="pn">01</span><div><h4>Understand the problem</h4>
+        <ul>
+          <li>Audit the current product and map out the existing information architecture</li>
+          <li>Run usability sessions with the people who use it day to day, watching real workflows rather than guessing at them</li>
+          <li>Collect feedback directly from users and stakeholders, and note the pain points as they come up</li>
+        </ul>
+      </div></div>
+      <div class="process-row"><span class="pn">02</span><div><h4>Find the goal</h4>
+        <ul>
+          <li>Turn what came out of the research into a clear goal: what the redesign needs to solve, for the user and for the business</li>
+          <li>Align with stakeholders early on scope, what's in the first pass and what can wait</li>
+        </ul>
+      </div></div>
+      <div class="process-row"><span class="pn">03</span><div><h4>Design &amp; solution</h4>
+        <ul>
+          <li>Put together a data dictionary for every feature before designing it</li>
+          <li>Sketch rough layouts, then build out the component library</li>
+          <li>Prototype each flow end to end and review it with the team</li>
+          <li>Iterate on their feedback before anything is finalised</li>
+        </ul>
+      </div></div>
+      <div class="process-row"><span class="pn">04</span><div><h4>UI testing</h4>
+        <ul>
+          <li>Write the JIRA tickets and user stories myself, with the design files and data dictionary attached</li>
+          <li>Walk developers through each component: how it should look, behave and respond</li>
+          <li>Test every change as it lands in UAT and flag anything that's off</li>
+          <li>Roll features out gradually rather than all at once</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="about-row rv" style="margin-top:56px; padding-top:40px; border-top:1px solid var(--hair); display:block;">
+      <div class="prose" style="max-width:64ch;">
+        <span class="mono" style="display:block;margin-bottom:14px;">Data dictionary</span>
+        <h3 style="font-family:var(--font-display); font-weight:460; font-size:clamp(22px,3vw,28px); margin:0 0 16px;">Before it goes to developers.</h3>
+        <p>Before a feature goes to development, I put together a data dictionary for it, covering:</p>
+        <ul style="margin:12px 0 0; padding-left:18px; color:var(--text-muted); font-size:15.5px;">
+          <li>The name of every field</li>
+          <li style="margin-top:6px;">Which component it lives in</li>
+          <li style="margin-top:6px;">Its data type</li>
+          <li style="margin-top:6px;">The values it can take</li>
+          <li style="margin-top:6px;">The validation it needs</li>
+        </ul>
+        <p style="margin-top:20px;">Nobody on the team was doing this before. I started writing it for my own handoffs, and it's become something developers rely on alongside the JIRA tickets and user stories I write for every feature.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="wrap" style="margin-top:56px;"><span>Priya - UX/UI Designer</span><span>Updated 2026</span></footer>
+</div><!-- /view-process -->
+
+<div id="view-about" class="case-view" hidden>
+  <div class="wrap-wide">
+    <div class="case-top rv">
+      <span class="mono">About</span>
+      <h1>Priya.</h1>
+    </div>
+    <div class="about-row rv" style="margin-top:32px;">
+      <div class="prose" style="flex:1 1 380px; min-width:260px;">
+        <p>I'm a UX/UI designer with 5+ years across web and mobile, mostly inside FX and fintech. I'm currently at BidFX, working on trading tools and account workflows, the dense, detailed stuff.</p>
+        <p>I work the full loop, from audit and redesign to system and ship, then keep designing new features inside that one system, working with Product, Sales, Traders and Developers along the way.</p>
+        <p>What I'm good at: taking something complicated and making it feel like it was never complicated at all.</p>
+      </div>
+
+      <div class="toggle-block" id="toggleBlock">
+        <div class="toggle-control">
+          <span class="toggle-hint" id="toggleHint">
+            <span class="hint-text">Click to say hi</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7l10 10M17 9v8h-8"/></svg>
+          </span>
+          <button type="button" class="big-toggle" id="bigToggle" role="switch" aria-checked="false" aria-label="Reveal Priya's details">
+            <span class="toggle-knob"></span>
+          </button>
+          <span class="toggle-state" id="toggleState">OFF</span>
+        </div>
+        <div class="toggle-info" id="toggleInfo">
+          <div class="toggle-info-pad">
+            <div class="contact-list">
+              <div class="contact-row">
+                <a href="mailto:priyasankar2296@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>priyasankar2296@gmail.com</a>
+                <button type="button" class="copy-btn" data-copy="priyasankar2296@gmail.com" aria-label="Copy email address">
+                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg>
+                </button>
+              </div>
+              <div class="contact-row">
+                <a href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3.2c0-1 .8-1.8 2-1.8s2 .8 2 1.8V16"/></svg>linkedin.com/in/yourprofile</a>
+                <button type="button" class="copy-btn" data-copy="https://www.linkedin.com/in/yourprofile" aria-label="Copy LinkedIn link">
+                  <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                  <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l4 4 10-10"/></svg>
+                </button>
+              </div>
+              <a href="tel:+6594450172"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2z"/></svg>+65 9445 0172</a>
+              <a href="assets/Raga-Priyanga-Resume.pdf" id="resumeLink" class="resume-btn" download="Raga-Priyanga-Resume.pdf" onclick="return downloadResume(event);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 11v6M9 14l3 3 3-3"/></svg><span id="resumeLinkText">Download résumé ↓</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-photo-big" style="display:none;"><img src="assets/priya-portrait.jpg" width="941" height="1672" alt="Priya" loading="lazy" decoding="async"></div>
+    </div>
+  </div>
+  <footer class="wrap-wide" style="margin-top:40px;"><span>Priya - UX/UI Designer</span><span>Updated 2026</span></footer>
+</div><!-- /view-about -->
+
+<div id="view-contact" class="case-view" hidden>
+  <div class="wrap">
+    <div class="case-top rv">
+      <span class="mono">Contact</span>
+      <h1>Let's talk.</h1>
+    </div>
+    <div class="contact-list rv" style="margin-top:32px;">
+      <a href="mailto:youremail@example.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>youremail@example.com</a>
+      <a href="https://www.linkedin.com/in/yourprofile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-3.2c0-1 .8-1.8 2-1.8s2 .8 2 1.8V16"/></svg>linkedin.com/in/yourprofile</a>
+      <a href="#" onclick="return false;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>Résumé - add link ↗</a>
+    </div>
+  </div>
+  <footer class="wrap" style="margin-top:40px;"><span>Priya - UX/UI Designer</span><span>Updated 2026</span></footer>
+</div><!-- /view-contact -->
+
+<div id="view-maxxweb" class="case-view" hidden>
+  <div class="wrap">
+    <div class="back-row"><a class="back-link" href="#work">← Projects</a></div>
+    <div class="case-top">
+      <h1>MaxxWeb</h1>
+    </div>
+    <div class="case-facts">
+      <span><b>Role</b> - UI/UX Designer</span>
+      <span><b>Platform</b> - Web</span>
+      <span><b>Scope</b> - Full redesign</span>
+      <span><b>Theming</b> - White-labelled</span>
+      <span><b>Status</b> - Live</span>
+      <span><b>Timeline</b> - Feb 2022 – Aug 2024</span>
+    </div>
+    <p class="case-para">I redesigned MaxxWeb end to end, from the research to the final build. The result is one consistent system that works across light, dark, and every white-labelled brand. <span style="color:var(--text-faint);">Here's how I got there.</span></p>
+    <div class="case-hero-img"><img src="assets/maxxweb-new-dark.jpg" width="1600" height="1024" alt="MaxxWeb trading platform, dark theme" loading="lazy" decoding="async"></div>
+  </div>
+
+  <div class="scrolly">
+    <div class="wrap">
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Understanding &amp; mapping</span>
+          <h3>Starting with how it's actually used.</h3>
+          <p>I checked the existing UI and ran usability sessions with the in-house traders, watching how they used it every day and getting their feedback directly. Then I mapped out the current information architecture with product owners to see what could be made simpler, improved, or removed.</p>
+        </div>
+        <div class="scrolly-frame"><img src="assets/maxxweb-old-real.jpg" width="1800" height="929" alt="MaxxWeb before redesign, legacy trading UI" loading="lazy" decoding="async"></div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Finding the problem</span>
+          <h3>Where the friction really was.</h3>
+          <p>Those sessions and the audit showed the real pain points: the UI often got in the way instead of helping. Visual hierarchy was a problem too: it wasn't clear what to look at first on the screen. I got the team together to brainstorm fixes, from layout issues down to small details, and worked on fixing the hierarchy so the important things stood out first.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Structuring &amp; design</span>
+          <h3>Building the system.</h3>
+          <p>For every feature, I put together a data dictionary (the fields, their types and the rules behind them), then sketched rough layouts before building out the component library in Figma, with colour variables for light, dark and every white-labelled brand, and prototyping each flow end to end.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Review &amp; iterate</span>
+          <h3>Shaped with the team.</h3>
+          <p>I reviewed every screen with the product owner and wider team, feature by feature, with prototypes and user flows in Figma for each one, and iterated on their feedback before anything was finalised.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Dev handoff &amp; UI testing</span>
+          <h3>Through to a tested build.</h3>
+          <p>For every feature, I wrote the JIRA tickets and user stories myself, attached the design files and the data dictionary, then walked developers through each component: how it should look, behave, and respond when used. I stayed in contact as it was built, testing every change that landed in UAT, catching things like the price pods not sizing consistently, and worked with the team to prioritise fixes. We rolled features out gradually rather than all at once, so the product was live well before every corner was redesigned.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:72px;">
+    <div class="case-outcome">
+      <span class="mono">Outcome</span>
+      <p>MaxxWeb now runs on a single design system across light, dark, and every white-labelled brand built on it. The tokens and components get solved once, instead of screen by screen.</p>
+
+      <span class="mono" style="display:block;margin-top:32px;">White-labelling</span>
+      <p>Once MaxxWeb was live, we white-labelled it for other clients. For each one, I took their branding and updated the colour variables, then reviewed the designs with them directly. A few asked for changes down to specific colours or styling, so I'd put together two or three variants for them to choose from. The development and UI-testing process ran again for every brand.</p>
+
+      <span class="mono" style="display:block;margin-top:32px;">New features</span>
+      <p>New features still follow this approach today: product brings the requirements, I write out the task flows and user journeys, then design from there, through development handoff and UI testing.</p>
+
+      <span class="mono" style="display:block;margin-top:32px;">Learning</span>
+      <p>Redesigning a live, white-labelled product taught me to solve things at the system level first: a token or component fixed once in the library saves a dozen screen-by-screen fixes later, across every brand built on it.</p>
+    </div>
+
+    <div class="other-work">
+      <span class="mono">More work</span>
+      <div class="other-work-list">
+        <a class="other-work-card" href="#maxxgo">
+          <div class="ow-figure is-phone"><div class="ow-phone-screen"><img src="assets/maxxgo-ticket-dark.png" width="750" height="1624" alt="MaxxGo mobile trade ticket, dark theme" loading="lazy" decoding="async"></div></div>
+          <div class="ow-meta"><h4>MaxxGo</h4><span>Mobile · shared system</span></div>
+          <span class="ow-arrow">→</span>
+        </a>
+        <a class="other-work-card" href="#bidfx">
+          <div class="ow-figure is-browser"><div class="ow-bar"><span class="ow-dot"></span><span class="ow-dot"></span><span class="ow-dot"></span></div><img src="assets/bidfx-session-routes.png" width="4698" height="1714" alt="BidFX session routes admin screen" loading="lazy" decoding="async"></div>
+          <div class="ow-meta"><h4>BidFX</h4><span>Web · self-service</span></div>
+          <span class="ow-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div><!-- /view-maxxweb -->
+
+<div id="view-maxxgo" class="case-view" hidden>
+  <div class="wrap">
+    <div class="back-row"><a class="back-link" href="#work">← Projects</a></div>
+    <div class="case-top">
+      <span class="mono">Case study 02 - Mobile · FX/Fintech · White-labelled</span>
+      <h1>MaxxGo.</h1>
+    </div>
+    <div class="case-facts">
+      <span><b>Role</b> - UI/UX Designer</span>
+      <span><b>Platform</b> - Mobile</span>
+      <span><b>Scope</b> - Full redesign</span>
+      <span><b>Theming</b> - Light &amp; dark</span>
+      <span><b>Status</b> - Pre-launch</span>
+      <span><b>Timeline</b> - Sept 2024 – Mar 2025</span>
+    </div>
+    <p class="case-para">MaxxGo is MaxxWeb's mobile counterpart, though adoption had stayed limited: DBS was the only bank actively using it. When we gathered feedback from them, there wasn't much to complain about functionally; what they wanted most was a modern, refreshed look. That's what set off this redesign, rebuilt on MaxxWeb's new system so both products now share one language across devices and brands. <span style="color:var(--text-faint);">Here's the process.</span></p>
+    <div class="case-hero-img">
+      <img src="assets/maxxgo-login-dark.png" width="750" height="1624" alt="MaxxGo login screen, dark theme" loading="lazy" decoding="async">
+      <img src="assets/maxxgo-market-dark.png" width="750" height="1624" alt="MaxxGo market watchlist, dark theme" loading="lazy" decoding="async">
+      <img src="assets/maxxgo-ticket-dark.png" width="750" height="1624" alt="MaxxGo trade screen, dark theme" loading="lazy" decoding="async">
+      <img src="assets/maxxgo-settings-dark.png" width="750" height="1624" alt="MaxxGo settings screen, dark theme" loading="lazy" decoding="async">
+    </div>
+  </div>
+
+  <div class="scrolly">
+    <div class="wrap">
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Understanding &amp; mapping</span>
+          <h3>Starting with how it's actually used.</h3>
+          <p>We started the same way we had with MaxxWeb: collecting feedback directly from DBS, the only bank actively using the app, then working through the structure (the information architecture and data dictionary) fresh for a mobile screen.</p>
+        </div>
+        <div class="scrolly-frame is-phone">
+          <div class="mockup-stack is-phone">
+            <div class="mockup-phone">
+              <div class="mockup-phone-notch"></div>
+              <div class="mockup-phone-screen"><img src="assets/maxxgo-old.png" width="724" height="1626" alt="MaxxGo old app, legacy market watch screen" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+          <div class="mockup-stack is-phone">
+            <div class="mockup-phone">
+              <div class="mockup-phone-notch"></div>
+              <div class="mockup-phone-screen"><img src="assets/old-dealonline-orders.png" width="750" height="1624" alt="MaxxGo old app, legacy orders screen" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+          <div class="mockup-stack is-phone">
+            <div class="mockup-phone">
+              <div class="mockup-phone-notch"></div>
+              <div class="mockup-phone-screen"><img src="assets/old-dealonline-positions.png" width="724" height="1598" alt="MaxxGo old app, legacy positions screen" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+          <div class="mockup-stack is-phone">
+            <div class="mockup-phone">
+              <div class="mockup-phone-notch"></div>
+              <div class="mockup-phone-screen"><img src="assets/old-dealonline-trade-right.png" width="737" height="1618" alt="MaxxGo old app, legacy trade comparison screen, firm order" loading="lazy" decoding="async"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Reading the feedback</span>
+          <h3>Not many complaints, just a tired look.</h3>
+          <p>DBS didn't have much to flag functionally. The real ask was a visual refresh: a cleaner, more modern skin on top of flows that mostly already worked.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Structuring &amp; design</span>
+          <h3>Building it out for mobile.</h3>
+          <p>From there it moved into wireframing and visual design in Figma, with theming and white-labelling built in from the start, same as MaxxWeb, so each bank's skin can be swapped in without touching the underlying structure. Some components were reused from MaxxWeb's library; the ones that needed to work differently on mobile were built fresh and published as updates whenever they changed.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Review &amp; iterate</span>
+          <h3>Shaped with the team.</h3>
+          <p>Screens were reviewed with the product owner and wider team, feature by feature, and iterated on based on their feedback, with prototypes and user flows in Figma for each one.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Dev handoff &amp; UI testing</span>
+          <h3>Through to a tested build.</h3>
+          <p>I handed off the design files with JIRA tickets and user stories for every feature, then walked developers through each component. Alongside that, we've been working on bringing in new banks (ENBD, EIB and a few others in the Middle East) to license MaxxGo. It's still in development with nothing live yet; I'm testing each build as it lands in UAT and working with developers to fix issues ahead of launch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:72px;">
+    <div class="case-outcome">
+      <span class="mono">Outcome</span>
+      <p>MaxxGo shares MaxxWeb's design language end to end, with one set of tokens and components, built to work across brands, on a phone instead of a desk.</p>
+
+      <span class="mono" style="display:block;margin-top:32px;">Where it stands</span>
+      <p>MaxxGo hasn't launched yet. The designs are finished and it's in development, while we also work on bringing in new banks (ENBD, EIB and others in the Middle East) to license it alongside DBS. We're aiming for a live release by the end of 2028.</p>
+
+      <span class="mono" style="display:block;margin-top:32px;">Learning</span>
+      <p>Working mobile-first after building MaxxWeb showed me how much a product can inherit, and how much still has to be rebuilt for the context it's actually used in. Reusing a design system only pays off once you know exactly which parts need to flex.</p>
+    </div>
+
+    <div class="other-work">
+      <span class="mono">More work</span>
+      <div class="other-work-list">
+        <a class="other-work-card" href="#maxxweb">
+          <div class="ow-figure is-browser"><div class="ow-bar"><span class="ow-dot"></span><span class="ow-dot"></span><span class="ow-dot"></span></div><img src="assets/maxxweb-new-dark.jpg" width="1600" height="1024" alt="MaxxWeb trading platform, dark theme" loading="lazy" decoding="async"></div>
+          <div class="ow-meta"><h4>MaxxWeb</h4><span>Web · shared system</span></div>
+          <span class="ow-arrow">→</span>
+        </a>
+        <a class="other-work-card" href="#bidfx">
+          <div class="ow-figure is-browser"><div class="ow-bar"><span class="ow-dot"></span><span class="ow-dot"></span><span class="ow-dot"></span></div><img src="assets/bidfx-session-routes.png" width="4698" height="1714" alt="BidFX session routes admin screen" loading="lazy" decoding="async"></div>
+          <div class="ow-meta"><h4>BidFX</h4><span>Web · self-service</span></div>
+          <span class="ow-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div><!-- /view-maxxgo -->
+
+<div id="view-bidfx" class="case-view" hidden>
+  <div class="wrap">
+    <div class="back-row"><a class="back-link" href="#work">← Projects</a></div>
+    <div class="case-top">
+      <span class="mono">Case study 03 - Web · FX/Fintech · Enterprise self-service</span>
+      <h1>BidFX.</h1>
+    </div>
+    <div class="case-facts">
+      <span><b>Role</b> - UI/UX Designer</span>
+      <span><b>Platform</b> - Web</span>
+      <span><b>Scope</b> - Redesign, self-service rollout</span>
+      <span><b>Users</b> - Liquidity providers, clients &amp; the internal support team</span>
+    </div>
+    <p class="case-para">BidFX's applications were originally built for internal and support use. When liquidity providers or clients needed something, a change, a check, an update, they'd email support directly, which kept the team busy with the same kinds of requests over and over. I worked on redesigning a set of these applications so external users could handle selected tasks themselves, without taking support out of the picture altogether. <span style="color:var(--text-faint);">Here's the process.</span></p>
+    <div class="case-hero-img"><img src="assets/bidfx-session-routes.png" width="4698" height="1714" alt="BidFX session routes admin screen" loading="lazy" decoding="async"></div>
+  </div>
+
+  <div class="scrolly">
+    <div class="wrap">
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">The problem &amp; the goal</span>
+          <h3>Support was doing too much of the work.</h3>
+          <p>Liquidity providers and clients leaned on the support team for almost everything: repetitive requests sent over email, each one needing someone on the other end to action it by hand. The business wanted to change that, not by cutting support out, but by working out which of those requests users could safely handle on their own. For me that meant three goals pulling together: give support room to breathe, give LPs and clients a way to self-serve, and do it with interfaces that felt like they belonged to the rest of BidFX.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Working with the CEO</span>
+          <h3>A different starting point.</h3>
+          <p>This project didn't start with a research phase. The BidFX CEO already knew what he wanted: he'd walk me through the flow himself and point to references for how it should feel. My job was to take that, catch anything that would trip users up along the way, and turn it into something usable, adapting my usual process to the project's pace rather than the other way round.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Learning the existing app</span>
+          <h3>Getting familiar with what was already there.</h3>
+          <p>Some of BidFX's internal applications were new to me, so before redesigning anything I spent time in them myself: the existing features, the navigation, how a task actually got from start to finish. I also sat with product owners and the support team, who walked me through how different features worked day to day. Seeing it from both the functional and operational side made the decisions that followed a lot more grounded.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Working inside BidFX's design system</span>
+          <h3>Not starting from a blank canvas.</h3>
+          <p>BidFX already had its own design team, components, and visual standards. I connected with them early to get the design materials I'd be working with, so the self-service interfaces would sit comfortably next to everything else BidFX had built, rather than feeling like a separate product bolted on.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Reviewing from three angles</span>
+          <h3>Checked from every side that mattered.</h3>
+          <p>Designs went through regular reviews with BidFX's own designers for consistency and UI quality, with the CEO to keep things aligned with his vision and the business need, and with the wider product and business teams to validate the functionality and flag anything that needed to change. Feedback from all three fed into the next round.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Rolling it out in phases</span>
+          <h3>View-only first, then edit.</h3>
+          <p>Rather than hand over everything at once, the rollout was split into phases. The first gave external users a way to view relevant information without being able to change it. The next introduced selected editing and management capabilities on top of that. Designing for both meant being deliberate about access at the interface level too, making sure it was always clear what a given user could see versus what they could actually act on.</p>
+        </div>
+      </div>
+
+      <div class="scrolly-row is-stacked rv">
+        <div class="scrolly-text">
+          <span class="mono">Handoff, testing, iterating</span>
+          <h3>Staying with it through to build.</h3>
+          <p>Once a phase's designs were agreed, I worked closely with developers on the UI behaviour, interaction details, and the states each screen needed to handle. After it was built, I went through the implementation myself: checking it against the approved designs, the components, the interactions, the edge-case states, and flagging anything that was off. Once a phase was sorted, the same process started again for the next one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:72px;">
+    <div class="case-outcome">
+      <span class="mono">Outcome</span>
+      <p>This gave BidFX a set of self-service interfaces that didn't exist before, built on the company's own design system so they sit naturally alongside the rest of the product. Liquidity providers and clients now have a direct way to handle tasks that used to mean emailing support and waiting on a reply, rolled out in phases, view-only before edit, rather than all at once.</p>
+
+      <span class="mono" style="display:block;margin-top:32px;">Along the way</span>
+      <p>The trickiest part was translating workflows built for trained, internal support staff into something external users could pick up without that context, while keeping pace with a CEO who already had a clear picture of what he wanted and little appetite for a long research cycle. Staying consistent with BidFX's existing system, and being clear about what each access level actually let someone do, mattered as much as any individual screen.</p>
+
+      <span class="mono" style="display:block;margin-top:32px;">Learning</span>
+      <p>This project taught me to work directly with business leadership rather than through a longer product pipeline, and to trust that when someone who knows the product that well describes the flow, the job is to sharpen it, not second-guess it from scratch. Learning a financial application I hadn't touched before, mostly by sitting with the people who supported it every day, was its own kind of research, just not the formal kind. And staying involved through developer handoff and testing, instead of moving on once designs were approved, is what made the phased rollout actually hold together.</p>
+    </div>
+
+    <div class="other-work">
+      <span class="mono">More work</span>
+      <div class="other-work-list">
+        <a class="other-work-card" href="#maxxweb">
+          <div class="ow-figure is-browser"><div class="ow-bar"><span class="ow-dot"></span><span class="ow-dot"></span><span class="ow-dot"></span></div><img src="assets/maxxweb-new-dark.jpg" width="1600" height="1024" alt="MaxxWeb trading platform, dark theme" loading="lazy" decoding="async"></div>
+          <div class="ow-meta"><h4>MaxxWeb</h4><span>Web · shared system</span></div>
+          <span class="ow-arrow">→</span>
+        </a>
+        <a class="other-work-card" href="#maxxgo">
+          <div class="ow-figure is-phone"><div class="ow-phone-screen"><img src="assets/maxxgo-ticket-dark.png" width="750" height="1624" alt="MaxxGo mobile trade ticket, dark theme" loading="lazy" decoding="async"></div></div>
+          <div class="ow-meta"><h4>MaxxGo</h4><span>Mobile · shared system</span></div>
+          <span class="ow-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div><!-- /view-bidfx -->
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<script>
+  (function(){
+    var root = document.documentElement;
+    var toggle = document.getElementById('themeToggle');
+    var stored = null;
+    try { stored = localStorage.getItem('pf-theme'); } catch(e) {}
+    if (stored === 'light' || stored === 'dark') { root.setAttribute('data-theme', stored); }
+    function currentIsDark(){
+      var attr = root.getAttribute('data-theme');
+      if (attr === 'dark') return true;
+      if (attr === 'light') return false;
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function updatePressed(){ toggle.setAttribute('aria-pressed', currentIsDark() ? 'true' : 'false'); }
+    updatePressed();
+    toggle.addEventListener('click', function(){
+      var next = currentIsDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('pf-theme', next); } catch(e) {}
+      updatePressed();
+    });
+  })();
+
+  /* ---- scroll reveal: observes .rv elements and fades them in; re-callable so
+     elements inside a view that was display:none at load (and so had a zero-size,
+     never-intersecting box) get a fresh check once the router makes that view visible ---- */
+  window.__revealObserve = function(){};
+  (function(){
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+    window.__revealObserve = function(container){
+      (container || document).querySelectorAll('.rv:not(.in)').forEach(function(el){ io.observe(el); });
+    };
+  })();
+
+  /* ---- routing: one flat set of full pages, no more all-in-one landing page ---- */
+  (function(){
+    var views = {
+      top: document.getElementById('view-home'),
+      work: document.getElementById('view-work'),
+      process: document.getElementById('view-process'),
+      about: document.getElementById('view-about'),
+      contact: document.getElementById('view-contact'),
+      maxxweb: document.getElementById('view-maxxweb'),
+      maxxgo: document.getElementById('view-maxxgo'),
+      bidfx: document.getElementById('view-bidfx')
+    };
+    var navMap = { top:'home', work:'projects', maxxweb:'projects', maxxgo:'projects', bidfx:'projects', process:'process', about:'about', contact:'contact' };
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.links a[data-nav]'));
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---- password gate: the project pages (carousel + both case studies) stay
+       hidden behind a password screen until the right one is entered once;
+       after that this browser stays unlocked via localStorage ---- */
+    var lockedView = document.getElementById('view-locked');
+    var lockForm = document.getElementById('lockForm');
+    var lockInput = document.getElementById('lockInput');
+    var lockError = document.getElementById('lockError');
+    var GATED = { work:1, maxxweb:1, maxxgo:1, bidfx:1 };
+    var UNLOCK_KEY = 'pd_projects_unlocked';
+    var PW_HASH = '59a3e918ed1d98e6b78abf0642285feae287a9ba6f0c70a3e9a61caf03a8d14e';
+
+    function isUnlocked(){
+      try { return localStorage.getItem(UNLOCK_KEY) === '1'; } catch(e){ return false; }
+    }
+    function setUnlocked(){
+      try { localStorage.setItem(UNLOCK_KEY, '1'); } catch(e){}
+    }
+    function toHex(buf){
+      return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+    }
+    function checkPassword(pw){
+      if (!(window.crypto && window.crypto.subtle)) { return Promise.resolve(false); }
+      return window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw)).then(function(buf){
+        return toHex(buf) === PW_HASH;
+      });
+    }
+    if (lockForm) {
+      lockForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var pw = lockInput.value;
+        checkPassword(pw).then(function(ok){
+          if (ok) {
+            setUnlocked();
+            lockError.textContent = '';
+            lockInput.value = '';
+            render();
+          } else {
+            lockError.textContent = 'That password is not correct.';
+            lockedView.querySelector('.lock-screen').classList.remove('shake');
+            void lockedView.offsetWidth; // restart the shake animation
+            lockedView.querySelector('.lock-screen').classList.add('shake');
+            lockInput.focus();
+            lockInput.select();
+          }
+        });
+      });
+    }
+
+    function jumpTop(){
+      var rootEl = document.scrollingElement || document.documentElement;
+      var prev = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = 'auto';
+      window.scrollTo(0,0);
+      rootEl.style.scrollBehavior = prev;
+    }
+
+    function updateNavActive(hash){
+      var key = navMap[hash] || '';
+      navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('data-nav') === key); });
+    }
+
+    function render(){
+      var hash = (location.hash || '').replace(/^#/, '') || 'top';
+      if (!views.hasOwnProperty(hash)) { hash = 'top'; }
+      var locked = !!GATED[hash] && !isUnlocked();
+      Object.keys(views).forEach(function(key){ views[key].hidden = true; });
+      lockedView.hidden = !locked;
+      if (!locked) {
+        views[hash].hidden = false;
+        /* always open the projects carousel back at the first card, rather than
+           wherever it was last scrolled to before leaving the page */
+        if (hash === 'work' && window.__resetProjectCarousel) { window.__resetProjectCarousel(); }
+      }
+      jumpTop();
+      updateNavActive(hash);
+      window.__revealObserve(locked ? lockedView : views[hash]);
+    }
+
+    function doNavigate(hash){
+      if (location.hash === hash) { render(); } else { location.hash = hash; }
+    }
+
+    document.addEventListener('click', function(e){
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      e.preventDefault();
+      var hash = a.getAttribute('href');
+      var targetHash = hash.replace(/^#/, '');
+
+      if (a.classList.contains('project-card') && !reduceMotion && document.startViewTransition) {
+        var thumb = a.querySelector('.work-figure .mockup-layer.is-main img, .work-figure img');
+        var destView = views[targetHash];
+        var dest = destView ? destView.querySelector('.case-hero-img img') : null;
+        if (thumb && dest) {
+          thumb.style.viewTransitionName = 'project-hero';
+          var tr = document.startViewTransition(function(){
+            doNavigate(hash);
+            dest.style.viewTransitionName = 'project-hero';
+          });
+          tr.finished.finally(function(){
+            thumb.style.viewTransitionName = '';
+            dest.style.viewTransitionName = '';
+          });
+          return;
+        }
+      }
+
+      if (!reduceMotion && document.startViewTransition) {
+        document.startViewTransition(function(){ doNavigate(hash); });
+      } else {
+        doNavigate(hash);
+      }
+    });
+
+    window.addEventListener('hashchange', render);
+    render();
+  })();
+
+  (function(){
+    var toggleBtn = document.getElementById('bigToggle');
+    if (!toggleBtn) return;
+    var block = document.getElementById('toggleBlock');
+    var hintText = document.querySelector('#toggleHint .hint-text');
+    var stateLabel = document.getElementById('toggleState');
+    toggleBtn.addEventListener('click', function(){
+      var isOn = toggleBtn.getAttribute('aria-checked') === 'true';
+      var next = !isOn;
+      toggleBtn.setAttribute('aria-checked', next ? 'true' : 'false');
+      block.classList.toggle('is-on', next);
+      stateLabel.textContent = next ? 'ON' : 'OFF';
+      hintText.textContent = next ? 'Click to hide' : 'Click to say hi';
+    });
+  })();
+
+  (function(){
+    document.querySelectorAll('.copy-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var text = btn.getAttribute('data-copy') || '';
+        var done = function(){
+          btn.classList.add('is-copied');
+          clearTimeout(btn._copyTimer);
+          btn._copyTimer = setTimeout(function(){ btn.classList.remove('is-copied'); }, 1400);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function(){
+            fallbackCopy(text); done();
+          });
+        } else {
+          fallbackCopy(text); done();
+        }
+      });
+    });
+    function fallbackCopy(text){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  })();
+
+  async function downloadResume(ev){
+    if (ev) ev.preventDefault();
+    var textEl = document.getElementById('resumeLinkText');
+    var original = textEl ? textEl.textContent : '';
+    var url = 'assets/Raga-Priyanga-Resume.pdf?v=' + Date.now();
+    try{
+      var downloads = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+      if (!downloads) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'Raga-Priyanga-Resume.pdf';
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        return false;
+      }
+      if (textEl) textEl.textContent = 'Preparing…';
+      var resp = await fetch(url, { cache: 'no-store' });
+      if (!resp.ok) { throw new Error('fetch failed: ' + resp.status); }
+      var blob = await resp.blob();
+      if (!blob || blob.size < 1000) { throw new Error('unexpected file size: ' + (blob && blob.size)); }
+      await downloads.save({ filename: 'Raga-Priyanga-Resume.pdf', data: blob });
+      if (textEl) textEl.textContent = original;
+    } catch (e) {
+      if (textEl) textEl.textContent = original;
+      window.open(url, '_blank');
+    }
+    return false;
+  }
+
+  /* ---- projects carousel ---- */
+  (function(){
+    var track = document.getElementById('carouselTrack');
+    if (!track) return;
+    var cards = Array.prototype.slice.call(track.children);
+    var prevBtn = document.getElementById('carPrev');
+    var nextBtn = document.getElementById('carNext');
+
+    function cardOffset(card){
+      return card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    }
+    function currentIndex(){
+      var scrollLeft = track.scrollLeft, idx = 0, min = Infinity;
+      cards.forEach(function(c,i){ var d = Math.abs(cardOffset(c) - scrollLeft); if (d < min){ min = d; idx = i; } });
+      return idx;
+    }
+    function scrollToIndex(i){
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      track.scrollTo({ left: cardOffset(cards[i]), behavior: 'smooth' });
+    }
+    function updateArrows(){
+      var idx = currentIndex();
+      prevBtn.disabled = idx <= 0;
+      nextBtn.disabled = idx >= cards.length - 1;
+    }
+    window.__resetProjectCarousel = function(){
+      track.scrollLeft = 0;
+      updateArrows();
+    };
+    prevBtn.addEventListener('click', function(){ scrollToIndex(currentIndex() - 1); });
+    nextBtn.addEventListener('click', function(){ scrollToIndex(currentIndex() + 1); });
+    var scrollTimer = null;
+    track.addEventListener('scroll', function(){
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(updateArrows, 80);
+    });
+    updateArrows();
+  })();
+
+  (function(){
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var lbCounter = document.getElementById('lbCounter');
+    var gallery = []; var index = 0;
+
+    function render(){
+      var img = gallery[index];
+      lbImg.src = img.getAttribute('src'); lbImg.alt = img.getAttribute('alt') || '';
+      lbCounter.textContent = (index + 1) + ' / ' + gallery.length;
+    }
+    function open(list, i){ gallery = list; index = i; render(); lb.hidden = false; document.body.style.overflow = 'hidden'; }
+    function close(){ lb.hidden = true; document.body.style.overflow = ''; }
+    function next(){ if (!gallery.length) return; index = (index + 1) % gallery.length; render(); }
+    function prev(){ if (!gallery.length) return; index = (index - 1 + gallery.length) % gallery.length; render(); }
+
+    document.querySelectorAll('.case-view .shot img, .case-view .case-hero-img img, .case-view .scrolly-frame img').forEach(function(img){
+      img.addEventListener('click', function(){
+        var caseView = img.closest('.case-view');
+        var list = Array.prototype.slice.call(caseView.querySelectorAll('.shot img, .case-hero-img img, .scrolly-frame img'));
+        open(list, list.indexOf(img));
+      });
+    });
+
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbNext').addEventListener('click', next);
+    document.getElementById('lbPrev').addEventListener('click', prev);
+    lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){
+      if (lb.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') next();
+      else if (e.key === 'ArrowLeft') prev();
+    });
+  })();
+</script>
+</body>
+</html>
