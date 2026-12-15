@@ -1501,12 +1501,19 @@
   })();
 
   async function downloadResume(ev){
+    /* Outside the claude.ai artifact viewer (i.e. on the real, deployed site)
+       window.claude doesn't exist -- in that case don't intercept the click
+       at all. The <a> already has a plain href + download attribute, so the
+       browser's own native download handling is the most reliable path
+       across devices (including mobile), more reliable than anything a
+       synthetic click can do. */
+    if (!(window.claude && window.claude.use)) { return true; }
     if (ev) ev.preventDefault();
     var textEl = ev && ev.currentTarget ? ev.currentTarget.querySelector('span') : null;
     var original = textEl ? textEl.textContent : '';
     var url = 'assets/Raga-Priyanga-Resume.pdf?v=' + Date.now();
     try{
-      var downloads = (window.claude && window.claude.use) ? await window.claude.use('downloads') : null;
+      var downloads = await window.claude.use('downloads');
       if (!downloads) {
         var a = document.createElement('a');
         a.href = url;
@@ -1519,7 +1526,11 @@
       if (!resp.ok) { throw new Error('fetch failed: ' + resp.status); }
       var blob = await resp.blob();
       if (!blob || blob.size < 1000) { throw new Error('unexpected file size: ' + (blob && blob.size)); }
-      await downloads.save({ filename: 'Raga-Priyanga-Resume.pdf', data: blob });
+      if (textEl) textEl.textContent = 'Check for a save prompt…';
+      var timedOut = {};
+      var timeout = new Promise(function(resolve){ setTimeout(function(){ resolve(timedOut); }, 12000); });
+      var result = await Promise.race([ downloads.save({ filename: 'Raga-Priyanga-Resume.pdf', data: blob }), timeout ]);
+      if (result === timedOut) { throw new Error('timed out waiting for save confirmation'); }
       if (textEl) textEl.textContent = original;
     } catch (e) {
       if (textEl) textEl.textContent = original;
