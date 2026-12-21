@@ -326,6 +326,7 @@
   #view-about .about-row{ gap:40px; }
   #view-about .contact-side{ flex:1 1 300px; min-width:260px; border-left:1px solid var(--hair); padding-left:40px; }
   @media (max-width:760px){ #view-about .contact-side{ border-left:none; padding-left:0; } }
+  @media (max-width:760px){ #view-about .about-top{ flex-direction:column; align-items:flex-start; gap:24px; } }
   #view-about .resume-icon-btn{
     display:flex; align-items:center; justify-content:center;
     width:24px; height:24px; color:var(--accent-deep);
@@ -840,7 +841,7 @@
 
 <div id="view-about" class="case-view" hidden>
   <div class="wrap-wide">
-    <div class="case-top rv" style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px 32px;">
+    <div class="case-top rv about-top" style="display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px 32px;">
       <div>
         <span class="mono">About</span>
         <h1>Priya.</h1>
