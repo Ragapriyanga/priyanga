@@ -263,10 +263,6 @@
   @media (max-width:900px){ .about-photo-big{ width:230px; height:290px; margin-top:0; } }
   @media (max-width:640px){ .about-photo-big{ width:170px; height:215px; margin-top:0; } }
 
-  .about-illustration{ width:260px; margin:auto auto 0; }
-  .about-illustration img{ width:100%; height:auto; display:block; }
-  @media (max-width:640px){ .about-illustration{ width:200px; } }
-
   .process-mascot{ position:fixed; right:24px; bottom:0; width:130px; pointer-events:none; z-index:5; opacity:0.92; }
   .process-mascot img{ width:100%; height:auto; display:block; }
   @media (max-width:900px){ .process-mascot{ width:100px; right:16px; } }
@@ -360,8 +356,6 @@
   /* center the whole carousel vertically in the space under the nav, instead of
      anchoring it to the top with empty space left below */
   #view-work .wrap-wide{ min-height:calc(100vh - 102px); display:flex; flex-direction:column; justify-content:center; }
-  #view-about .wrap-wide{ min-height:calc(100vh - 102px); display:flex; flex-direction:column; }
-  #view-about .case-top{ padding:20px 0 4px; }
   .carousel{ margin-top:16px; position:relative; }
   .carousel-track{
     display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -ms-overflow-style:none;
@@ -851,7 +845,7 @@
       <span class="mono">About</span>
       <h1>Priya.</h1>
     </div>
-    <div class="about-row rv" style="margin-top:20px;">
+    <div class="about-row rv" style="margin-top:32px;">
       <div class="prose" style="flex:1 1 380px; min-width:260px;">
         <p>I'm a UX/UI designer with 5+ years across web and mobile, mostly inside FX and fintech. I'm currently at BidFX, working on trading tools and account workflows, the dense, detailed stuff.</p>
         <p>I work the full loop, from audit and redesign to system and ship, then keep designing new features inside that one system, working with Product, Sales, Traders and Developers along the way.</p>
@@ -860,7 +854,6 @@
 
       <div class="about-photo-big" style="display:none;"><img src="assets/priya-portrait.jpg" width="941" height="1672" alt="Priya" loading="lazy" decoding="async"></div>
     </div>
-    <div class="about-illustration"><img src="assets/about-illustration-straight.png" width="520" height="390" alt="" loading="lazy" decoding="async"></div>
   </div>
 </div><!-- /view-about -->
 
