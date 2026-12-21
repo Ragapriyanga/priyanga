@@ -285,7 +285,7 @@
   /* MaxxWeb/MaxxGo: text and images now share one column width (.wrap), so
      centering it keeps even whitespace on both sides without the two edges
      drifting apart the way .wrap vs .wrap-wide used to */
-  #view-maxxweb .wrap, #view-maxxgo .wrap, #view-bidfx .wrap, #view-process .wrap, #view-about .wrap-wide, #view-contact .wrap{ margin:0 auto; }
+  #view-maxxweb .wrap, #view-maxxgo .wrap, #view-bidfx .wrap, #view-process .wrap, #view-about .wrap-wide{ margin:0 auto; }
   .case-top{ padding:40px 0 20px; }
   .case-top .mono{ display:block; margin-bottom:16px; }
   .case-top h1{ font-family:var(--font-display); font-weight:460; font-size:clamp(34px,6vw,60px); margin:0; max-width:18ch; }
@@ -320,21 +320,21 @@
   #view-maxxweb .case-hero-img img{ width:100%; height:auto; max-width:none; }
   #view-bidfx .case-hero-img{ display:block; }
   #view-bidfx .case-hero-img img{ width:100%; height:auto; max-width:none; }
-  #view-contact .case-hero-img{ display:inline-block; }
-  #view-contact .case-hero-img img{ width:100%; height:auto; max-width:480px; }
-  #view-contact .contact-cols{ flex-wrap:nowrap; gap:44px; }
-  #view-contact .resume-col{ flex:1 1 420px; }
-  #view-contact .case-top{ flex:0 1 280px; }
-  #view-contact .resume-icon-btn{
+  #view-about .case-hero-img{ display:inline-block; }
+  #view-about .case-hero-img img{ width:100%; height:auto; max-width:480px; }
+  #view-about .contact-cols{ flex-wrap:nowrap; gap:44px; }
+  #view-about .resume-col{ flex:1 1 420px; }
+  #view-about .contact-text-col{ flex:0 1 280px; }
+  #view-about .resume-icon-btn{
     display:flex; align-items:center; justify-content:center;
     width:24px; height:24px; color:var(--accent-deep);
     transition:color 0.2s ease, transform 0.2s ease;
   }
-  #view-contact .resume-icon-btn:hover{ color:var(--accent); transform:translateY(-1px); }
-  #view-contact .resume-icon-btn svg{ width:100%; height:100%; }
+  #view-about .resume-icon-btn:hover{ color:var(--accent); transform:translateY(-1px); }
+  #view-about .resume-icon-btn svg{ width:100%; height:100%; }
   @media (max-width:760px){
-    #view-contact .contact-cols{ flex-wrap:wrap; }
-    #view-contact .case-hero-img img{ width:100%; height:auto; max-width:100%; max-height:none; }
+    #view-about .contact-cols{ flex-wrap:wrap; }
+    #view-about .case-hero-img img{ width:100%; height:auto; max-width:100%; max-height:none; }
   }
   /* the one remaining scrolly-frame (legacy UI screenshot) should fill its box
      edge to edge too, same width as the intro image, with no sunken fill
@@ -608,7 +608,6 @@
       <a href="#work" data-nav="projects">Projects</a>
       <a href="#process" data-nav="process">Process</a>
       <a href="#about" data-nav="about">About</a>
-      <a href="#contact" data-nav="contact">Contact</a>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" aria-pressed="false">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
         <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5Z"/></svg>
@@ -854,15 +853,11 @@
 
       <div class="about-photo-big" style="display:none;"><img src="assets/priya-portrait.jpg" width="941" height="1672" alt="Priya" loading="lazy" decoding="async"></div>
     </div>
-  </div>
-</div><!-- /view-about -->
 
-<div id="view-contact" class="case-view" hidden>
-  <div class="wrap">
-    <div class="contact-cols" style="display:flex;gap:56px;align-items:flex-start;">
-      <div class="case-top rv" style="margin:0;min-width:0;">
-        <span class="mono">Contact</span>
-        <h1>Let's talk.</h1>
+    <div class="contact-cols rv" style="display:flex;gap:56px;align-items:flex-start;margin-top:64px;padding-top:40px;border-top:1px solid var(--hair);">
+      <div class="contact-text-col" style="margin:0;min-width:0;">
+        <span class="mono" style="display:block;margin-bottom:16px;">Contact</span>
+        <h3 style="font-family:var(--font-display); font-weight:460; font-size:clamp(22px,3vw,28px); margin:0;">Let's talk.</h3>
         <div class="contact-list" style="margin-top:36px;">
           <div class="contact-row">
             <a href="mailto:priyasankar2296@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>priyasankar2296@gmail.com</a>
@@ -884,7 +879,7 @@
       </div>
     </div>
   </div>
-</div><!-- /view-contact -->
+</div><!-- /view-about -->
 
 <div id="view-maxxweb" class="case-view" hidden>
   <div class="wrap">
@@ -1277,12 +1272,11 @@
       work: document.getElementById('view-work'),
       process: document.getElementById('view-process'),
       about: document.getElementById('view-about'),
-      contact: document.getElementById('view-contact'),
       maxxweb: document.getElementById('view-maxxweb'),
       maxxgo: document.getElementById('view-maxxgo'),
       bidfx: document.getElementById('view-bidfx')
     };
-    var navMap = { top:'home', work:'projects', maxxweb:'projects', maxxgo:'projects', bidfx:'projects', process:'process', about:'about', contact:'contact' };
+    var navMap = { top:'home', work:'projects', maxxweb:'projects', maxxgo:'projects', bidfx:'projects', process:'process', about:'about' };
     var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.links a[data-nav]'));
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1357,6 +1351,7 @@
 
     function render(){
       var hash = (location.hash || '').replace(/^#/, '') || 'top';
+      if (hash === 'contact') { hash = 'about'; }
       if (!views.hasOwnProperty(hash)) { hash = 'top'; }
       var locked = !!GATED[hash] && !isUnlocked();
       Object.keys(views).forEach(function(key){ views[key].hidden = true; });
