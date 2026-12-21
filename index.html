@@ -284,6 +284,8 @@
   .back-link{ text-decoration:none; font-size:13px; color:var(--text-muted); }
   .back-link:hover{ color:var(--accent); }
   .next-link{ display:flex; align-items:center; gap:4px; }
+  .case-nav{ display:flex; align-items:center; gap:24px; }
+  @media (max-width:640px){ .case-nav{ gap:14px; } .case-nav .back-link{ font-size:12px; } }
 
   /* ============ CASE STUDY ============ */
   /* MaxxWeb/MaxxGo: text and images now share one column width (.wrap), so
@@ -895,7 +897,7 @@
 
 <div id="view-maxxweb" class="case-view" hidden>
   <div class="wrap">
-    <div class="back-row"><a class="back-link" href="#work">← Projects</a><a class="back-link next-link" href="#maxxgo">Next project →</a></div>
+    <div class="back-row"><a class="back-link" href="#work">← Projects</a><div class="case-nav"><a class="back-link" href="#bidfx">← Previous project</a><a class="back-link next-link" href="#maxxgo">Next project →</a></div></div>
     <div class="case-top">
       <h1>MaxxWeb</h1>
       <p style="color:var(--text-faint);font-size:15px;margin:10px 0 0;max-width:60ch;">MaxxTrader's sell-side FX trading platform for web, used by banks and brokers to price and distribute liquidity.</p>
@@ -992,7 +994,7 @@
 
 <div id="view-maxxgo" class="case-view" hidden>
   <div class="wrap">
-    <div class="back-row"><a class="back-link" href="#work">← Projects</a><a class="back-link next-link" href="#bidfx">Next project →</a></div>
+    <div class="back-row"><a class="back-link" href="#work">← Projects</a><div class="case-nav"><a class="back-link" href="#maxxweb">← Previous project</a><a class="back-link next-link" href="#bidfx">Next project →</a></div></div>
     <div class="case-top">
       <h1>MaxxGo.</h1>
       <p style="color:var(--text-faint);font-size:15px;margin:10px 0 0;max-width:60ch;">MaxxTrader's sell-side FX trading platform, same as MaxxWeb, rebuilt for mobile.</p>
@@ -1116,7 +1118,7 @@
 
 <div id="view-bidfx" class="case-view" hidden>
   <div class="wrap">
-    <div class="back-row"><a class="back-link" href="#work">← Projects</a><a class="back-link next-link" href="#maxxweb">Next project →</a></div>
+    <div class="back-row"><a class="back-link" href="#work">← Projects</a><div class="case-nav"><a class="back-link" href="#maxxgo">← Previous project</a><a class="back-link next-link" href="#maxxweb">Next project →</a></div></div>
     <div class="case-top">
       <h1>BidFX.</h1>
       <p style="color:var(--text-faint);font-size:15px;margin:10px 0 0;max-width:60ch;">SGX's buy-side FX trading platform, the web portal liquidity providers and clients use to trade.</p>
