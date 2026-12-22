@@ -171,10 +171,10 @@
   .term-pill{
     position:absolute; z-index:1; white-space:nowrap; pointer-events:none;
     font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.04em; text-transform:uppercase;
-    color:color-mix(in srgb, var(--accent-deep) 55%, var(--text-faint) 45%);
-    border:1.3px solid color-mix(in srgb, var(--accent-deep) 30%, var(--text-faint) 15%);
+    color:var(--text-faint);
+    border:1.3px solid var(--hair);
     border-radius:999px;
-    background:color-mix(in srgb, var(--accent-deep) 6%, transparent);
+    background:color-mix(in srgb, var(--text) 3%, transparent);
     padding:8px 16px; opacity:0.6; animation:termRise 0.8s cubic-bezier(.2,.8,.2,1) both, termFloat ease-in-out infinite both;
   }
   @keyframes termRise{ 0%{ opacity:0; transform:translateY(70px); } 100%{ opacity:0.5; transform:translateY(0); } }
